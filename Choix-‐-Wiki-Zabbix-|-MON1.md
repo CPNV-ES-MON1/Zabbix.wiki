@@ -100,10 +100,18 @@ Dans le contexte de Zabbix, les hôtes représentent les périphériques à mana
 Documentations : [Configuration d'un hôte](https://www.zabbix.com/documentation/4.0/fr/manual/config/hosts/host), [Hôtes et groupes d'hôtes](https://www.zabbix.com/documentation/4.0/fr/manual/config/hosts), [Guide installation Zabbix sur Linux](https://www.it-connect.fr/zabbix-le-guide-complet-pour-bien-debuter-sa-supervision-linux-windows/), [Configuration des hôtes Zabbix](https://serverspace.io/fr/support/help/creating-and-configuring-zabbix-hosts-and-items/)
 
 #### Publication de messages sur des réseaux sociaux
-//à compléter
 
+Zabbix ne supporte pas la possibilité d'envoyer directement des messages via les réseaux sociaux, il peut cependant fonctionner avec des messageries typées "entreprises" (Telegram, Teams, WhatsApp ou Facebook)
+
+Documentation : [Envoi d'un message](https://www.zabbix.com/documentation/4.0/fr/manual/config/notifications/action/operation/message), [Notifications sur les événements](https://www.zabbix.com/documentation/4.0/fr/manual/config/notifications), [Monitoring et Solutions d'intégration](https://www.zabbix.com/integrations?cat=notifications_alerting),
+ 
 #### Gestion de tickets
-//à compléter
+
+Zabbix propose différents outils, déjà intégrés, comme Jira ou ServiceNow. Ces solutions offrent notamment : une gestion des incidents/problèmes et la création d'alertes.
+[Intégration ticketing Jira](https://www.zabbix.com/integrations/jira), [Zabbix & ServiceNow](https://www.zabbix.com/integrations/servicenow), [Monitoring d'environnement conteneurisé](https://www.zabbix.com/container_monitoring)
 
 #### Surveillance d'environnement conteneurisé
-//à compléter
+
+Zabbix met à disposition une Template officielle nommée "Docker by Zabbix agent 2", qui permet de surveiller le moteur principal de Docker. Il est aussi possible d'utiliser le moteur Kubernetes.
+
+[Zabbix & Docker](https://www.zabbix.com/integrations/docker), [Kubernetes](https://www.zabbix.com/integrations/kubernetes)
