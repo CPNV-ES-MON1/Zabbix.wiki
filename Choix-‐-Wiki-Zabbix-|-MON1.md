@@ -78,7 +78,10 @@ Zabbix permet de surveiller nativement les **métriques essentielles** d'une inf
 Documentation officielle : [Network Monitoring](https://www.zabbix.com/fr/network_monitoring)
 
 #### Capacité d'agir sur des hôtes distants
-//à compléter
+
+Dans le contexte de Zabbix, les hôtes représentent les périphériques à manager, comme par exemple des serveurs, des postes de travail, etc... Il est également possible de créer des groupes d'hôtes. Pour créer un hôte, ces informations sont nécessaires : Nom, son IP, le DNS, son port
+
+Documentations : [Configuration d'un hôte](https://www.zabbix.com/documentation/4.0/fr/manual/config/hosts/host), [Hôtes et groupes d'hôtes](https://www.zabbix.com/documentation/4.0/fr/manual/config/hosts), [Guide installation Zabbix sur Linux](https://www.it-connect.fr/zabbix-le-guide-complet-pour-bien-debuter-sa-supervision-linux-windows/), [Configuration des hôtes Zabbix](https://serverspace.io/fr/support/help/creating-and-configuring-zabbix-hosts-and-items/)
 
 #### Publication de messages sur des réseaux sociaux
 //à compléter
