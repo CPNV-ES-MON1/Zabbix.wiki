@@ -5,6 +5,7 @@
 Cette section est dédiée à l'analyse du produit choisi pour le projet, selon plusieurs critères définis en amont.
 
 ---
+### Critères à prendre en compte
 
 #### Qualité de la documentation vs la communauté
 
