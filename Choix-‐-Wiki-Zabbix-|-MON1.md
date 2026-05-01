@@ -54,7 +54,8 @@ Zabbix étant conçu principalement pour fonctionner sur Linux, ce choix garanti
 https://www.zabbix.com/documentation/current/en/manual/installation/requirements
 
 #### Licence complète jusqu'à la fin du module
-//à compléter
+Zabbix est une solution open-source, ce qui signifie que l’ensemble des fonctionnalités est disponible sans restriction de licence pendant toute la durée du projet. Cela permet d’utiliser pleinement les capacités de monitoring sans limitation.
+https://www.zabbix.com/license
 
 #### Agent pour Windows
 //à compléter
