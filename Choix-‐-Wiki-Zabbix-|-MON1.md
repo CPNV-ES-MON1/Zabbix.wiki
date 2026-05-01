@@ -58,7 +58,11 @@ Zabbix est une solution open-source, ce qui signifie que l’ensemble des foncti
 https://www.zabbix.com/license
 
 #### Agent pour Windows
-//à compléter
+Zabbix propose un agent natif pour Windows permettant de superviser les machines Windows (serveurs ou postes clients). Cet agent collecte automatiquement des métriques comme l’utilisation CPU, la mémoire, le disque ou encore l’état des services, puis les envoie au serveur Zabbix.
+https://www.zabbix.com/download_agents
+
+L’agent peut fonctionner en mode actif ou passif, ce qui permet de s’adapter aux contraintes réseau et de sécurité de l’infrastructure.
+https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent
 
 #### Agent pour Linux
 //à compléter
