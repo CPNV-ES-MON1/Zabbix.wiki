@@ -6,10 +6,29 @@ Cette section est dédiée à l'analyse du produit choisi pour le projet, selon 
 
 ---
 
-### Critères de qualité
-
 #### Qualité de la documentation vs la communauté
-//à compléter
+
+Zabbix dispose d'une documentation officielle complète ainsi que d'une communauté active, aussi bien sur des plateformes officielles que sur des forums externes.
+
+- Documentation officielle : [Documentation Zabbix](https://www.zabbix.com/documentation/current/en/manual)
+- Forum officiel : [Forum Zabbix](https://www.zabbix.com/forum/)
+- Forum externe : [Reddit Zabbix](https://www.reddit.com/search/?q=zabbix&cId=fb931ebc-cab1-4683-b43f-14a4f55d96c7&iId=958cec6d-bf4b-481d-ba42-fc6f60992d32)
+
+- **Surveiller des serveurs, réseaux, services et applications**
+  Documentation officielle : [What is Zabbix](https://www.zabbix.com/documentation/current/en/manual/introduction/about) | [Service monitoring](https://www.zabbix.com/documentation/current/en/manual/it_services) | [Network monitoring](https://www.zabbix.com/network_monitoring)
+
+- **Collecter des métriques (CPU, RAM, disque, trafic réseau...)**
+[Monitor network traffic](https://www.zabbix.com/documentation/current/en/manual/guides/monitor_traffic) | [Monitor with active checks](https://www.zabbix.com/documentation/current/en/manual/guides/monitor_active)
+
+- **Générer des alertes en cas d'anomalie**
+[Triggers](https://www.zabbix.com/documentation/current/en/manual/config/triggers) | Forum officiel : [Anomaly Detection](https://www.zabbix.com/forum/zabbix-troubleshooting-and-problems/461381-anomaly-detection)
+
+- **Visualiser les données via des dashboards**
+[Dashboards](https://www.zabbix.com/documentation/current/en/manual/web_interface/frontend_sections/dashboards) | [Dashboard widgets](https://www.zabbix.com/documentation/8.0/en/manual/web_interface/frontend_sections/dashboards/widgets_overview)
+
+- **Avertir les utilisateurs lors d'une panne via une application**
+[Pushover](https://www.zabbix.com/integrations/pushover) | [SIGNL4](https://www.zabbix.com/integrations/signl4) | [notify.events](https://github.com/notify-events/zabbix)
+
 
 #### Mise à jour récente
 //à compléter
