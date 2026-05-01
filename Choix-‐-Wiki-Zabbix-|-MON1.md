@@ -65,7 +65,12 @@ L’agent peut fonctionner en mode actif ou passif, ce qui permet de s’adapter
 https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent
 
 #### Agent pour Linux
-//à compléter
+
+Zabbix propose un agent natif pour Linux permettant de superviser les serveurs (CPU, mémoire, disque, réseau, processus). Cet agent collecte automatiquement les métriques et les envoie au serveur Zabbix.
+https://www.zabbix.com/download_agents
+
+Comme pour l'agent de windows, il peut fonctionner en mode actif ou passif, ce qui permet de s’adapter aux contraintes réseau et de sécurité.
+https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent
 
 ---
 
