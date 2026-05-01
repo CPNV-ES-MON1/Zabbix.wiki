@@ -25,10 +25,3 @@ Zabbix permet de :
 | Dashboards | Création et personnalisation des vues |
 | Alertes | Définition des seuils et notifications |
 | FAQ / Troubleshooting | Problèmes rencontrés et solutions |
-
----
-
-## Équipe
-
-> *Module MON1 – CPNV-ES*  
-> Plannification du projet disponible sur : [GitBook MON1](https://github.com/orgs/CPNV-ES-MON1/projects/13)
