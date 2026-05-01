@@ -45,7 +45,11 @@ Zabbix dispose d'une documentation officielle complète ainsi que d'une communau
 ### Contraintes techniques
 
 #### Self-hosting sur une distribution Linux
-//à compléter
+Zabbix est une solution de monitoring pouvant être déployée en self-hosting sur une distribution Linux, ce qui signifie que le serveur est installé directement sur une machine interne (ex: Ubuntu Server), sans dépendre d’un service externe.
+
+D’autres solutions existent, comme les outils SaaS (Datadog, New Relic), mais elles impliquent une externalisation des données et une dépendance à un fournisseur.
+
+Zabbix étant conçu principalement pour fonctionner sur Linux, ce choix garantit une meilleure stabilité et une compatibilité complète avec les fonctionnalités du produit.
 
 #### Licence complète jusqu'à la fin du module
 //à compléter
