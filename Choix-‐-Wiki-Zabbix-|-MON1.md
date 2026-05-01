@@ -32,13 +32,23 @@ Zabbix dispose d'une documentation officielle complète ainsi que d'une communau
 
 
 #### Mise à jour récente
-//à compléter
+
+Zabbix comporte des versions "LTS" qui sortent tous les ans et demi, et qui sont supportés pendant 5 ans. LA version 7.0 LTS est sortie en juin 2024 donc elle reste supportée jusqu'en 2029.
+[Zabbix Life cycle](https://www.zabbix.com/life_cycle_and_release_policy)
 
 #### Popularité du produit
-//à compléter
+
+Zabbix est assez populaire, surtout dans les outils Open-Source. Dans pratiquement tous les sites recherchés à ce sujet, son nom apparait.
+- [OpenObserve – Top 10 des outils de monitoring open source](https://openobserve.ai/blog/top-10-open-source-monitoring-tools/)
+- [218Labs – Les cinq meilleurs outils de surveillance réseau open source](https://218labs.ma/les-cinq-meilleurs-outils-de-surveillance-reseau-open-source)
+- [Dotcom-Monitor – Top 25 des outils de surveillance des serveurs](https://www.dotcom-monitor.com/blog/fr/top-25-des-outils-de-surveillance-des-serveurs/)
+- [Reddit r/sysadmin – Monitoring open source pour Windows et Linux](https://www.reddit.com/r/sysadmin/comments/1s6ynoj/opensource_monitoring_for_windows_and_linux/?tl=fr)
+- [Reddit r/homelab – Commentaire sur les outils de monitoring](https://www.reddit.com/r/homelab/comments/1mtttnc/comment/n9g0w9d/)
+- [Geekflare – Les 15 meilleurs outils de surveillance open source](https://geekflare.com/fr/best-open-source-monitoring-software/)
 
 #### Ergonomie des interfaces graphiques
 //à compléter
+
 
 ---
 
