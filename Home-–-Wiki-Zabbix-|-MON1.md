@@ -20,8 +20,7 @@ Zabbix permet de :
 
 | Section | Description |
 |---|---|
-| Installation | Mise en place du serveur Zabbix et des agents |
-| Configuration | Hôtes, templates, items et triggers |
-| Dashboards | Création et personnalisation des vues |
-| Alertes | Définition des seuils et notifications |
-| FAQ / Troubleshooting | Problèmes rencontrés et solutions |
+|Choix| Choix du produit et décisions|
+| Installation | Mise en place des différents composants |
+| Configuration | Hôtes, templates, dashboards, items, triggers et alertes |
+| FAQ / Troubleshooting | Problèmes rencontrés (liens aux issues) et solutions |
