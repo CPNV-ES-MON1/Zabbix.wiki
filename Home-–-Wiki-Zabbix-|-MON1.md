@@ -1,5 +1,3 @@
-# Home – Wiki Zabbix | MON1
-
 Bienvenue sur le Wiki du module **MON1 – Monitoring** du CPNV-ES.  
 Ce Wiki centralise toutes les réponses et conclusions issues de notre backlog, organisées selon les critères du **DoD (Definition of Done)**.
 
