@@ -39,16 +39,24 @@ Zabbix comporte des versions "LTS" qui sortent tous les ans et demi, et qui sont
 #### Popularité du produit
 
 Zabbix est assez populaire, surtout dans les outils Open-Source. Dans pratiquement tous les sites recherchés à ce sujet, son nom apparait.
-- [OpenObserve – Top 10 des outils de monitoring open source](https://openobserve.ai/blog/top-10-open-source-monitoring-tools/)
-- [218Labs – Les cinq meilleurs outils de surveillance réseau open source](https://218labs.ma/les-cinq-meilleurs-outils-de-surveillance-reseau-open-source)
-- [Dotcom-Monitor – Top 25 des outils de surveillance des serveurs](https://www.dotcom-monitor.com/blog/fr/top-25-des-outils-de-surveillance-des-serveurs/)
-- [Reddit r/sysadmin – Monitoring open source pour Windows et Linux](https://www.reddit.com/r/sysadmin/comments/1s6ynoj/opensource_monitoring_for_windows_and_linux/?tl=fr)
-- [Reddit r/homelab – Commentaire sur les outils de monitoring](https://www.reddit.com/r/homelab/comments/1mtttnc/comment/n9g0w9d/)
-- [Geekflare – Les 15 meilleurs outils de surveillance open source](https://geekflare.com/fr/best-open-source-monitoring-software/)
+- [OpenObserve](https://openobserve.ai/blog/top-10-open-source-monitoring-tools/)
+- [218Labs](https://218labs.ma/les-cinq-meilleurs-outils-de-surveillance-reseau-open-source)
+- [Dotcom-Monitor](https://www.dotcom-monitor.com/blog/fr/top-25-des-outils-de-surveillance-des-serveurs/)
+- [Reddit](https://www.reddit.com/r/sysadmin/comments/1s6ynoj/opensource_monitoring_for_windows_and_linux/?tl=fr)
+- [Reddit r/homelab](https://www.reddit.com/r/homelab/comments/1mtttnc/comment/n9g0w9d/)
+- [Geekflare](https://geekflare.com/fr/best-open-source-monitoring-software/)
 
 #### Ergonomie des interfaces graphiques
-//à compléter
+L'interface graphique native de Zabbix est fonctionnelle et relativement complète : elle propose des tableaux de bord personnalisables, une vue synthétique des alertes, une gestion des hôtes, et des graphiques intégrés. Elle est tout à fait utilisable en production et répond aux besoins courants de supervision.
+Cependant, elle peut paraître dense et complexe pour les débutants, notamment en raison du grand nombre de menus, de la terminologie propre à l'outil (items, triggers, templates…), et d'une courbe de prise en main qui demande un peu de temps. Les utilisateurs plus expérimentés apprécient en revanche sa richesse fonctionnelle.
+Pour pallier cette complexité visuelle et obtenir des dashboards plus modernes et esthétiques, il est tout à fait possible d'ajouter Grafana comme couche de visualisation par-dessus Zabbix. Grafana se connecte à Zabbix via un plugin dédié, et permet de créer des graphiques bien plus personnalisables et visuellement soignés. Un tutoriel complet sur cette intégration est disponible ici :
 
+[Tuto Zabbix & Grafana](https://mondedie.fr/d/12328-tuto-zabbix-grafana-supervision-et-dashboards)
+
+Un autre avantage de Grafana est la possibilité de créer des alertes directement depuis les graphiques, ce qui est particulièrement pratique pour les débutants qui souhaitent une configuration rapide et intuitive. Grafana propose également une offre cloud gratuite ([Grafana Cloud](https://grafana.com/products/cloud/)), évitant ainsi d'avoir à héberger soi-même l'outil.
+Des utilisateurs partagent régulièrement leurs dashboards Zabbix sur Reddit, montrant la variété des rendus possibles, aussi bien avec l'interface native qu'avec Grafana :
+
+[Reddit zabbix](https://www.reddit.com/r/zabbix/comments/13g1c6v/zabbix_dashboard_loving_it/)
 
 ---
 
@@ -56,31 +64,31 @@ Zabbix est assez populaire, surtout dans les outils Open-Source. Dans pratiqueme
 
 #### Self-hosting sur une distribution Linux
 Zabbix est une solution de monitoring pouvant être déployée en self-hosting sur une distribution Linux, ce qui signifie que le serveur est installé directement sur une machine interne (ex: Ubuntu Server), sans dépendre d’un service externe.
-https://www.zabbix.com/documentation/current/en/manual/installation/install_from_packages
+[Zabbix intall from packages](https://www.zabbix.com/documentation/current/en/manual/installation/install_from_packages)
 
 D’autres solutions existent, comme les outils SaaS (Datadog, New Relic), mais elles impliquent une externalisation des données et une dépendance à un fournisseur.
 
 Zabbix étant conçu principalement pour fonctionner sur Linux, ce choix garantit une meilleure stabilité et une compatibilité complète avec les fonctionnalités du produit.
-https://www.zabbix.com/documentation/current/en/manual/installation/requirements
+[Zabbix requirements](https://www.zabbix.com/documentation/current/en/manual/installation/requirements)
 
 #### Licence complète jusqu'à la fin du module
 Zabbix est une solution open-source, ce qui signifie que l’ensemble des fonctionnalités est disponible sans restriction de licence pendant toute la durée du projet. Cela permet d’utiliser pleinement les capacités de monitoring sans limitation.
-https://www.zabbix.com/license
+[Zabbix licences](https://www.zabbix.com/license)
 
 #### Agent pour Windows
 Zabbix propose un agent natif pour Windows permettant de superviser les machines Windows (serveurs ou postes clients). Cet agent collecte automatiquement des métriques comme l’utilisation CPU, la mémoire, le disque ou encore l’état des services, puis les envoie au serveur Zabbix.
-https://www.zabbix.com/download_agents
+[Installation Agents Zabbix](https://www.zabbix.com/download_agents)
 
 L’agent peut fonctionner en mode actif ou passif, ce qui permet de s’adapter aux contraintes réseau et de sécurité de l’infrastructure.
-https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent
+[Agents Zabbix](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent)
 
 #### Agent pour Linux
 
 Zabbix propose un agent natif pour Linux permettant de superviser les serveurs (CPU, mémoire, disque, réseau, processus). Cet agent collecte automatiquement les métriques et les envoie au serveur Zabbix.
-https://www.zabbix.com/download_agents
+[Installation Agents Zabbix](https://www.zabbix.com/download_agents)
 
 Comme pour l'agent de windows, il peut fonctionner en mode actif ou passif, ce qui permet de s’adapter aux contraintes réseau et de sécurité.
-https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent
+[Agents Zabbix](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent)
 
 ---
 
