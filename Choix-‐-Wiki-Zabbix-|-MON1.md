@@ -73,7 +73,7 @@ Zabbix étant conçu principalement pour fonctionner sur Linux, ce choix garanti
 
 #### Licence complète jusqu'à la fin du module
 Zabbix est un logiciel open source et gratuit, mais des tarifs s’appliquent si l’on souhaite avoir un suivi, du support technique ou des services supplémentaires.
-https://www.zabbix.com/fr/subscriptions
+Zabbix – Subscriptions
 
 #### Agent pour Windows
 Zabbix propose un agent natif pour Windows permettant de superviser les machines Windows (serveurs ou postes clients). Cet agent collecte automatiquement des métriques comme l’utilisation CPU, la mémoire, le disque ou encore l’état des services, puis les envoie au serveur Zabbix.
