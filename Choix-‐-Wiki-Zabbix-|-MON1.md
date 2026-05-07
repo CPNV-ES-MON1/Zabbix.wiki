@@ -90,7 +90,7 @@ Zabbix propose un agent natif pour Linux permettant de superviser les serveurs (
 Comme pour l'agent de windows, il peut fonctionner en mode actif ou passif, ce qui permet de s’adapter aux contraintes réseau et de sécurité.
 [Agents Zabbix](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent)
 
-[WCQ2-9ChQ-b4Xn-Pvjd](https://www.zabbix.com/documentation/6.0/fr/manual/appendix/agent_comparison)
+[Comparaison agent](https://www.zabbix.com/documentation/6.0/fr/manual/appendix/agent_comparison)
 
 ---
 
