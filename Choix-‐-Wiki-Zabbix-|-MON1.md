@@ -98,15 +98,17 @@ Comme pour l'agent de windows, il peut fonctionner en mode actif ou passif, ce q
 
 Zabbix propose un tableau de bord conçu pour afficher des résumés de toutes les informations importantes. Il est composé de **widgets** qui peuvent être un résumé, une carte, un graphique, etc. Il est également possible de **grouper certains widgets** provenant de différentes sources.
 
-Zabbix offre aussi la possibilité de créer **plusieurs Dashboards** contenant des informations différentes, permettant ainsi d'adapter la vue selon les besoins ou les équipes.
+Zabbix offre aussi la possibilité de créer **plusieurs Dashboards** contenant des informations différentes, permettant ainsi d'adapter la vue selon les besoins ou les équipes. Pour les widgets du Dashboard, il est possible d'en créer des personnalisables et de les implémenter sur Zabbix. Pour cela, il faut créer un répertoire via l'interface Zabbix et de soumettre le fichier en .json 
 
-Documentation officielle : [Dashboard Zabbix](https://www.zabbix.com/documentation/4.0/fr/manual/web_interface/frontend_sections/monitoring/dashboard)
+Documentation officielle : [Dashboard Zabbix](https://www.zabbix.com/documentation/4.0/fr/manual/web_interface/frontend_sections/monitoring/dashboard), [Widgets](https://www.zabbix.com/documentation/6.4/fr/devel/modules/tutorials/widget)
 
 #### Surveillance des métriques de base
 
-Zabbix permet de surveiller initialement les **métriques essentielles** d'une infrastructure notamment le **CPU** (charge et utilisation processeur), la **RAM** (consommation mémoire), le **Network** (trafic entrant et sortant).
+Zabbix permet de surveiller initialement les **métriques essentielles** d'une infrastructure notamment le **CPU** (charge et utilisation processeur), la **RAM** (consommation mémoire), le **Network** (trafic entrant et sortant). 
 
-Documentation : [Network Monitoring](https://www.zabbix.com/fr/network_monitoring), [Agent SNMP](https://www.zabbix.com/documentation/4.0/fr/manual/config/items/itemtypes/snmp), 
+La récolte se base sur deux mécanismes : l'agent Zabbix (installé sur les machines) et l'agent SNMP (intégré nativement sur équipement réseau). L'agent SNMP va exposer les métriques sous forme d'identifiant numérique et Zabbix va interroger chaque équipement via le protocole SNMP (UDP 161) et stockera les valeurs sous forme d'items.
+
+Documentation : [Network Monitoring](https://www.zabbix.com/fr/network_monitoring), [Agent SNMP](https://www.zabbix.com/documentation/4.0/fr/manual/config/items/itemtypes/snmp), [Type Item](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes)
 
 #### Capacité d'agir sur des hôtes distants
 
