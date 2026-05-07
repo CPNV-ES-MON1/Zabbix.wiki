@@ -102,14 +102,11 @@ Zabbix offre aussi la possibilité de créer **plusieurs Dashboards** contenant 
 
 Documentation officielle : [Dashboard Zabbix](https://www.zabbix.com/documentation/4.0/fr/manual/web_interface/frontend_sections/monitoring/dashboard)
 
-#### Surveillance des métriques de base (CPU, RAM, Network)
+#### Surveillance des métriques de base
 
-Zabbix permet de surveiller nativement les **métriques essentielles** d'une infrastructure :
-- **CPU** – charge et utilisation processeur
-- **RAM** – consommation mémoire
-- **Network** – trafic entrant et sortant
+Zabbix permet de surveiller initialement les **métriques essentielles** d'une infrastructure notamment le **CPU** (charge et utilisation processeur), la **RAM** (consommation mémoire), le **Network** (trafic entrant et sortant).
 
-Documentation officielle : [Network Monitoring](https://www.zabbix.com/fr/network_monitoring)
+Documentation : [Network Monitoring](https://www.zabbix.com/fr/network_monitoring), [Agent SNMP](https://www.zabbix.com/documentation/4.0/fr/manual/config/items/itemtypes/snmp), 
 
 #### Capacité d'agir sur des hôtes distants
 
@@ -119,13 +116,13 @@ Documentations : [Configuration d'un hôte](https://www.zabbix.com/documentation
 
 #### Publication de messages sur des réseaux sociaux
 
-Zabbix ne supporte pas la possibilité d'envoyer directement des messages via les réseaux sociaux, il peut cependant fonctionner avec des messageries typées "entreprises" (Telegram, Teams, WhatsApp ou Facebook)
+Zabbix ne supporte pas la possibilité d'envoyer directement des messages (de manière native) via les réseaux sociaux, il peut cependant fonctionner avec des messageries typées "entreprises" (Telegram, Teams, WhatsApp ou Facebook). Pour cela, il faut récupérer des dépôts via une ligne de commande Git.
 
 Documentation : [Envoi d'un message](https://www.zabbix.com/documentation/4.0/fr/manual/config/notifications/action/operation/message), [Notifications sur les événements](https://www.zabbix.com/documentation/4.0/fr/manual/config/notifications), [Monitoring et Solutions d'intégration](https://www.zabbix.com/integrations?cat=notifications_alerting),
  
 #### Gestion de tickets
 
-Zabbix propose différents outils, déjà intégrés, comme Jira ou ServiceNow. Ces solutions offrent notamment : une gestion des incidents/problèmes et la création d'alertes.
+Zabbix propose différents outils, comme Jira ou ServiceNow. Ces solutions offrent notamment : une gestion des incidents/problèmes et la création d'alertes. Comme pour le système d'alerte, il faut récupérer des dépôts via une ligne de commande Git
 [Intégration ticketing Jira](https://www.zabbix.com/integrations/jira), [Zabbix & ServiceNow](https://www.zabbix.com/integrations/servicenow), [Monitoring d'environnement conteneurisé](https://www.zabbix.com/container_monitoring)
 
 #### Surveillance d'environnement conteneurisé
