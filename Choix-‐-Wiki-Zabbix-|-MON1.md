@@ -80,7 +80,7 @@ Zabbix propose un agent natif pour Windows permettant de superviser les machines
 [Installation Agents Zabbix](https://www.zabbix.com/download_agents)
 
 L’agent peut fonctionner en mode actif ou passif, ce qui permet de s’adapter aux contraintes réseau et de sécurité de l’infrastructure.
-[Agents Zabbix](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent)
+[[Agents Zabbix](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent)](https://www.zabbix.com/fr/subscriptions)
 
 #### Agent pour Linux
 
