@@ -47,16 +47,11 @@ Zabbix est assez populaire, surtout dans les outils Open-Source. Dans pratiqueme
 - [Geekflare](https://geekflare.com/fr/best-open-source-monitoring-software/)
 
 #### Ergonomie des interfaces graphiques
-L'interface graphique native de Zabbix est fonctionnelle et relativement complète : elle propose des tableaux de bord personnalisables, une vue synthétique des alertes, une gestion des hôtes, et des graphiques intégrés. Elle est tout à fait utilisable en production et répond aux besoins courants de supervision.
-Cependant, elle peut paraître dense et complexe pour les débutants, notamment en raison du grand nombre de menus, de la terminologie propre à l'outil (items, triggers, templates…), et d'une courbe de prise en main qui demande un peu de temps. Les utilisateurs plus expérimentés apprécient en revanche sa richesse fonctionnelle.
-Pour pallier cette complexité visuelle et obtenir des dashboards plus modernes et esthétiques, il est tout à fait possible d'ajouter Grafana comme couche de visualisation par-dessus Zabbix. Grafana se connecte à Zabbix via un plugin dédié, et permet de créer des graphiques bien plus personnalisables et visuellement soignés. Un tutoriel complet sur cette intégration est disponible ici :
 
-[Tuto Zabbix & Grafana](https://mondedie.fr/d/12328-tuto-zabbix-grafana-supervision-et-dashboards)
+L'interface native de Zabbix est [fonctionnelle et complète](https://www.zabbix.com/features), mais peut paraître [dense et complexe](https://www.reddit.com/r/zabbix/comments/13g1c6v/zabbix_dashboard_loving_it/) pour les débutants.
 
-Un autre avantage de Grafana est la possibilité de créer des alertes directement depuis les graphiques, ce qui est particulièrement pratique pour les débutants qui souhaitent une configuration rapide et intuitive. Grafana propose également une offre cloud gratuite ([Grafana Cloud](https://grafana.com/products/cloud/)), évitant ainsi d'avoir à héberger soi-même l'outil.
-Des utilisateurs partagent régulièrement leurs dashboards Zabbix sur Reddit, montrant la variété des rendus possibles, aussi bien avec l'interface native qu'avec Grafana :
+Pour des dashboards plus modernes, [Grafana s'intègre parfaitement à Zabbix](https://mondedie.fr/d/12328-tuto-zabbix-grafana-supervision-et-dashboards) via un [plugin dédié](https://grafana.com/grafana/plugins/alexanderzobnin-zabbix-app/), offrant des [graphiques personnalisables](https://grafana.com/grafana/dashboards/?search=zabbix) et des [alertes intégrées](https://grafana.com/docs/grafana/latest/alerting/).
 
-[Reddit zabbix](https://www.reddit.com/r/zabbix/comments/13g1c6v/zabbix_dashboard_loving_it/)
 
 ---
 
