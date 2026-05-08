@@ -75,7 +75,7 @@ Zabbix étant conçu principalement pour fonctionner sur Linux, ce choix garanti
 Zabbix est un logiciel open source et gratuit, mais des tarifs s’appliquent si l’on souhaite avoir un suivi, du support technique ou des services supplémentaires.
 [Zabbix – Subscriptions](https://www.zabbix.com/fr/subscriptions)
 
-#### Agent pour Windows
+#### Agent pour Windows et Linux
 Zabbix propose un agent natif pour Windows et Linux ; nous utiliserons l'Agent 2, plus moderne et performant pour le monitoring Docker, tandis que l'Agent 1 n'est conservé que pour assurer la compatibilité avec de vieux systèmes.
 [Comparaison - Agent 1 et 2](https://www.zabbix.com/documentation/current/en/manual/appendix/agent_comparison),
 [Agent 1](https://www.zabbix.com/documentation/current/en/manual/concepts/agent),
@@ -84,7 +84,7 @@ Zabbix propose un agent natif pour Windows et Linux ; nous utiliserons l'Agent 2
 
 
 
-L’agent peut fonctionner en mode actif ou passif : Le mode passif convient aux petits parcs simples où le serveur interroge chaque machine, mais devient inefficace sur les grands parcs car il sature le serveur. Le mode actif, où chaque agent envoie ses propres données, est donc indispensable pour les grandes infrastructure.
+L’agent peut fonctionner en mode actif ou passif : Le mode passif convient aux petits parcs simples où le serveur interroge chaque machine, mais devient inefficace sur les grands parcs car il sature le serveur. Le mode actif, où chaque agent envoie ses propres données et donc convient pour les plus grands parcs.
 [Agents Zabbix passif, actif](https://www.zabbix.com/documentation/current/en/manual/appendix/items/activepassive)
 
 
