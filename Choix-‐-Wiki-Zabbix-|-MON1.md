@@ -83,6 +83,7 @@ Zabbix propose un agent natif pour Windows et Linux ; nous utiliserons l'Agent 2
 [Comparaisom - Forum](https://www.reddit.com/r/zabbix/comments/1j08rj7/noob_question_zabbix_agent_and_agent2/?tl=fr)
 
 
+
 L’agent peut fonctionner en mode actif ou passif : Le mode passif convient aux petits parcs simples où le serveur interroge chaque machine, mais devient inefficace sur les grands parcs car il sature le serveur. Le mode actif, où chaque agent envoie ses propres données, est donc indispensable pour les grandes infrastructure.
 [Agents Zabbix passif, actif](https://www.zabbix.com/documentation/current/en/manual/appendix/items/activepassive)
 
