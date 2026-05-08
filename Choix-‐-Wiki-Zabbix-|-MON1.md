@@ -78,7 +78,8 @@ Zabbix est un logiciel open source et gratuit, mais des tarifs s’appliquent si
 #### Agent pour Windows
 Zabbix propose un agent natif pour Windows permettant de superviser les machines Windows.
 [Comparaison - Agent 1 et 2](https://www.zabbix.com/documentation/current/en/manual/appendix/agent_comparison)
-
+[Agent 1](https://www.zabbix.com/documentation/current/en/manual/concepts/agent)
+[Agent 2](https://www.zabbix.com/documentation/current/en/manual/concepts/agent2)
 
 L’agent peut fonctionner en mode actif ou passif, ce qui permet de s’adapter aux contraintes réseau et de sécurité de l’infrastructure.
 [Agents Zabbix](https://www.zabbix.com/documentation/current/en/manual/config/items/itemtypes/zabbix_agent)](https://www.zabbix.com/fr/subscriptions)
