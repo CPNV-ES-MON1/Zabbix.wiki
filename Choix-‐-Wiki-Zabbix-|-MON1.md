@@ -84,7 +84,7 @@ Zabbix propose un agent natif pour Windows et pour Linux permettant de supervise
 
 
 L’agent peut fonctionner en mode actif ou passif, ce qui permet de s’adapter aux contraintes réseau et de sécurité de l’infrastructure.
-[Agents Zabbix](https://www.zabbix.com/documentation/current/en/manual/appendix/items/activepassive)
+[Agents Zabbix passif, actif](https://www.zabbix.com/documentation/current/en/manual/appendix/items/activepassive)
 
 
 ---
