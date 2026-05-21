@@ -19,8 +19,6 @@ Les deux environnements (dev et staging) utilisent le même schéma : Zabbix Ser
 | Disque data | 10 Go |
 | Interfaces réseau | 2 ports Ethernet |
  
-> **Note :** Le disque data héberge MySQL ainsi que les volumes Docker. Sa taille est basée sur une rétention de 90 jours pour 2 agents. Les volumes Docker sont redirigés vers ce disque via `data-root` dans `/etc/docker/daemon.json`.
- 
 ### Connectique réseau
  
 | Interface | Rôle | Trafic |
