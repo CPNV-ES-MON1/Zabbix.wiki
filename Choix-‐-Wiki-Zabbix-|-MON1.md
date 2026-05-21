@@ -68,7 +68,8 @@ Zabbix étant conçu principalement pour fonctionner sur Linux, ce choix garanti
 
 #### Licence complète jusqu'à la fin du module
 Zabbix est un logiciel open source et gratuit, mais des tarifs s’appliquent si l’on souhaite avoir un suivi, du support technique ou des services supplémentaires.
-[Zabbix – Subscriptions](https://www.zabbix.com/fr/subscriptions)
+[Zabbix – Subscriptions](https://www.zabbix.com/fr/subscriptions),
+[Zabbix - Open Source](https://www.zabbix.com/forum/zabbix-help/435529-zabbix-open-source)
 
 #### Agent pour Windows et Linux
 Zabbix propose un agent natif pour Windows et Linux ; nous utiliserons l'Agent 2, plus moderne et performant pour le monitoring Docker, tandis que l'Agent 1 n'est conservé que pour assurer la compatibilité avec de vieux systèmes.
