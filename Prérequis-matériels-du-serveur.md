@@ -78,3 +78,14 @@ Les deux environnements (dev et staging) utilisent le même schéma : Zabbix Ser
 **Sources :**
 - Zabbix Documentation – Default port numbers (10050 agent passif, 10051 serveur) : https://www.zabbix.com/documentation/current/en/manual/installation/requirements#default-port-numbers
 - MySQL – port par défaut 3306 : https://dev.mysql.com/doc/refman/8.0/en/server-options.html
+
+#Prérequis Serveur Zammad
+
+- **OS :** Debian 13 "Trixie" (x86_64)
+.
+ 
+**Sources :**
+- Zammade System Documentation – Software : https://docs.zammad.org/en/pre-release/prerequisites/software.html
+-
+---
+
