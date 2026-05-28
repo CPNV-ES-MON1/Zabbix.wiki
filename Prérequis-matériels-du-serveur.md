@@ -124,4 +124,7 @@ L’environnement Zammad est destiné à une petite infrastructure avec peu d’
 | Redis | 6+ |
 | Elasticsearch | 7.8+ |
 
+**Sources :**
+- Zammade System Documentation – software : https://docs.zammad.org/en/latest/prerequisites/software.html
+
 
