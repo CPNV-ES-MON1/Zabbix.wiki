@@ -105,3 +105,13 @@ L’environnement Zammad est destiné à une petite infrastructure avec peu d’
 -  Zammade System Documentation – Hardware : https://docs.zammad.org/en/latest/prerequisites/hardware.html
 -  Zammade System Documentation – Package Manager : https://docs.zammad.org/en/latest/install/package.html
 
+### Connectique réseau
+ 
+| Interface | Rôle | Trafic |
+|---|---|---|
+| Port 1 (LAN) | Réseau interne | Accès agents (80, 443), base de données |
+| Port 2 (WAN) | Réseau externe | Frontend web (443), notifications, émails |
+
+**Sources :**
+-  Zammade System Documentation – Installation par paquet : https://docs.zammad.org/en/latest/prerequisites/hardware.html
+
