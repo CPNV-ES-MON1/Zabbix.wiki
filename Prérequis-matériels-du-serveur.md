@@ -110,8 +110,18 @@ L’environnement Zammad est destiné à une petite infrastructure avec peu d’
 | Interface | Rôle | Trafic |
 |---|---|---|
 | Port 1 (LAN) | Réseau interne | Accès agents (80, 443), base de données |
-| Port 2 (WAN) | Réseau externe | Frontend web (443), notifications, émails |
+| Port 2 (WAN) | Réseau externe | Frontend web (443), notifications email |
 
 **Sources :**
 -  Zammade System Documentation – Installation par paquet : https://docs.zammad.org/en/latest/prerequisites/hardware.html
+
+## Stack logicielle
+ 
+| Composant | Version minimale |
+|---|---|
+| Nginx | 1.3+ |
+| PostgreSQL | 13+ |
+| Redis | 6+ |
+| Elasticsearch | 7.8+ |
+
 
