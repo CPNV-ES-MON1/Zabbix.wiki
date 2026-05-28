@@ -86,6 +86,21 @@ Les deux environnements (dev et staging) utilisent le même schéma : Zabbix Ser
  
 **Sources :**
 - Zammade System Documentation – Software : https://docs.zammad.org/en/pre-release/prerequisites/software.html
--
 ---
+
+## Ressources matérielles
+ 
+L’environnement Zammad est destiné à une petite infrastructure avec peu d’utilisateurs et une faible charge.
+
+ 
+| Composant | Dev & Staging |
+|---|---|
+| CPU | 2 vCPU |
+| RAM | 6 Go |
+| Disque OS | 20 Go |
+| Disque data | 10 Go |
+| Interfaces réseau | 2 ports Ethernet |
+
+**Sources :**
+-  Zammade System Documentation – Package Manager ://docs.zammad.org/en/latest/install/package.html
 
