@@ -102,5 +102,6 @@ L’environnement Zammad est destiné à une petite infrastructure avec peu d’
 | Interfaces réseau | 2 ports Ethernet |
 
 **Sources :**
+-  Zammade System Documentation – Hardware : https://docs.zammad.org/en/latest/prerequisites/hardware.html
 -  Zammade System Documentation – Package Manager : https://docs.zammad.org/en/latest/install/package.html
 
