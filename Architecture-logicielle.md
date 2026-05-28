@@ -1,14 +1,1 @@
-# Architecture logicielle
-
-<div align="center">
-
-<a href="https://github.com/user-attachments/assets/9bd078d8-5be6-43c4-9d3f-9aa9536be8e3">
-  <img 
-    src="https://github.com/user-attachments/assets/9bd078d8-5be6-43c4-9d3f-9aa9536be8e3"
-    alt="Architecture logicielle"
-    width="1600"
-  />
-</a>
-
-
-
+<img width="4154" height="3286" alt="diagram-export-28-05-2026-12_04_51" src="https://github.com/user-attachments/assets/74ea6dec-fd13-419e-bcb9-9334f0893c7e" />
