@@ -30,29 +30,75 @@ cat /etc/logrotate.d/apache2
 cat /etc/logrotate.d/mariadb
 # Tester que logrotate fonctionne
 sudo logrotate --debug /etc/logrotate.conf
+
+Rotation des logs de Zabbix :
+
+/var/log/zabbix/zabbix_server.log {
+    weekly -> daily
+    rotate 12
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 zabbix zabbix
+}
+Test rotation des logs de Zabbix :
+#Comme la définition de la rotation des logs ne peux pas etre définie moins que "daily", on peut forcer la rotation avec cette commande :
+sudo logrotate --force /etc/logrotate.conf
+#Il est possible de vérifier la rotations, en confirmant l'apparition des fichiers .gz
+#Input
+ls -la /var/log/zabbix/
+#Output
+-rw-r----- 1 zabbix zabbix 27524 May 30 23:45 zabbix_server.log.2.gz
+-rw-r----- 1 zabbix zabbix  8340 May 23 23:52 zabbix_server.log.3.gz
+#Input
+sudo logrotate --force /etc/logrotate.conf
+#Input
+ls -la /var/log/zabbix/
+#Output
+-rw-r----- 1 zabbix zabbix  1572 Jun  1 12:00 zabbix_server.log.2.gz
+-rw-r----- 1 zabbix zabbix 27524 May 30 23:45 zabbix_server.log.3.gz
+**-rw-r----- 1 zabbix zabbix  8340 May 23 23:52 zabbix_server.log.4.gz**
 ```
 # Niveau de verbosité
-**Zabbix Server** - `/etc/zabbix/zabbix_server.conf` - [Debug Level Zabbix](https://www.zabbix.com/documentation/7.0/en/manual/appendix/config/zabbix_server)
+**Zabbix Server** - [Debug Level Zabbix](https://www.zabbix.com/documentation/7.0/en/manual/appendix/config/zabbix_server)
 ```
-# 0=désactivé, 1=critique, 2=erreur, 3=warning, 4=debug, 5=trace
-DebugLevel=3
+*Pour modifier le niveau de debug : sudo nano /etc/zabbix/zabbix_server.conf. Il y a la liste des niveaux de debug expliquée au meme endroit que l'option
+### Option: DebugLevel
+#       Specifies debug level:
+#       0 - basic information about starting and stopping of Zabbix processes
+#       1 - critical information
+#       2 - error information
+#       3 - warnings
+#       4 - for debugging (produces lots of information)
+#       5 - extended debugging (produces even more information)
+Niveau définit : DebugLevel=3
 ```
-```bash
+```
+#Pour redémarrer afin de prendre en compte le changement d'option
 sudo systemctl restart zabbix-server
 ```
-**Apache** - `/etc/apache2/apache2.conf` - [Apache](https://httpd.apache.org/docs/2.4/mod/core.html#loglevel)
+
+**Apache** - [Apache](https://httpd.apache.org/docs/2.4/mod/core.html#loglevel)
 ```
-# emerg / alert / crit / error / warn / notice / info / debug
-LogLevel warn
+Pour modifier le niveau de debug : sudo nano /etc/apache2/apache2.conf
+
+# Available values: trace8, ..., trace1, debug, info, notice, warn,
+Niveau définit : LogLevel warn
 ```
-```bash
+```
+#Pour redémarrer
 sudo systemctl restart apache2
 ```
-**MariaDB** - `/etc/mysql/mariadb.conf.d/50-server.cnf` - [Log Warnings MariaDB](https://mariadb.com/docs/server/server-management/variables-and-modes/server-system-variables#log_warnings)
+**MariaDB** - [Log Warnings MariaDB](https://mariadb.com/docs/server/server-management/variables-and-modes/server-system-variables#log_warnings)
 ```
-# 1=erreurs, 2=warnings, 3=infos
-log_warnings = 2
+Pour modifier le niveau de debug : sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
 ```
-```bash
+```
+1=erreurs, 2=warnings, 3=infos
+Niveau définit : log_warnings = 2
+```
+```
+#Pour redémarrer
 sudo systemctl restart mariadb
 ```
