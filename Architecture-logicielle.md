@@ -1,6 +1,6 @@
 <img width="2031" height="1887" alt="diagram-export-01-06-2026-13_10_55" src="https://github.com/user-attachments/assets/319e33ac-7725-40cf-a88c-fc129c9791ca" />
 
-# Services — Monitoring & Ticketing Infrastructure
+# Services - Monitoring & Ticketing Infrastructure
  
 ## ZABBIX
  
