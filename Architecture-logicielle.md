@@ -1,1 +1,35 @@
-<img width="2396" height="1972" alt="diagram-export-01-06-2026-12_24_31" src="https://github.com/user-attachments/assets/3f8a1d04-6bc0-493c-bec2-fd96147be1ef" />
+<img width="2031" height="1887" alt="diagram-export-01-06-2026-13_10_55" src="https://github.com/user-attachments/assets/319e33ac-7725-40cf-a88c-fc129c9791ca" />
+
+# Services — Monitoring & Ticketing Infrastructure
+ 
+## ZABBIX
+ 
+- **Zabbix Server** : C (7.0.26 LTS)
+- **Zabbix Agent 2** : Go (7.0.26 LTS) — go1.24.10
+- **Apache Frontend** : PHP 8.2.31 + Apache 2.4
+- **MariaDB** : C/C++ (10.11.14)
+ 
+---
+ 
+## ZAMMAD
+ 
+- **Nginx Reverse Proxy** : C (1.26.3)
+- **Rails Server** : Ruby 3.4.8 / Ruby on Rails (Zammad 7.0.1)
+- **Scheduler** : Ruby 3.4.8 / Ruby on Rails (Zammad 7.0.1)
+- **Websocket Server** : Ruby 3.4.8 / Ruby on Rails (Zammad 7.0.1)
+- **Backup** : Ruby 3.4.8 / Ruby on Rails (Zammad 7.0.1)
+- **PostgreSQL** : C (17.10)
+- **Redis** : C (8.6.3)
+- **Elasticsearch** : Java / JVM 26.0.1 (9.4.1)
+- **Memcached** : C (1.6.42)
+---
+ 
+## Sources
+ 
+| Composant | Source |
+|---|---|
+| Zabbix 7.0 LTS — langages & versions | https://en.wikipedia.org/wiki/Zabbix |
+| Zabbix 7.0 — PHP 8.0 minimum | https://www.zabbix.com/documentation/7.0/en/manual/introduction/whatsnew700 |
+| Zabbix 7.0 — requirements officiels | https://www.zabbix.com/documentation/7.0/en/manual/installation/requirements |
+| Zammad — langages & versions | https://en.wikipedia.org/wiki/Zammad |
+| Zammad — prérequis logiciels | https://docs.zammad.org/en/latest/prerequisites/software.html |
