@@ -102,3 +102,19 @@ Niveau définit : log_warnings = 2
 #Pour redémarrer
 sudo systemctl restart mariadb
 ```
+# Changer la vitesse de récolte
+
+Cette donnée se trouve dans : **/etc/zabbix/zabbix_agent2.conf**, sous "RefreshActiveChecks"
+```
+### Option: RefreshActiveChecks
+#       How often list of active checks is refreshed, in seconds.
+#
+# Mandatory: no
+# Range: 1-86400
+# Default:
+RefreshActiveChecks=5
+```
+Redémarrer le tout
+```
+sudo systemctl restart zabbix-agent2
+```
