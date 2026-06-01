@@ -1,1 +1,1 @@
-<img width="2396" height="1972" alt="diagram-export-01-06-2026-12_22_57" src="https://github.com/user-attachments/assets/54e47123-72d0-4a67-8d20-d52947577281" />
+<img width="2396" height="1972" alt="diagram-export-01-06-2026-12_24_31" src="https://github.com/user-attachments/assets/3f8a1d04-6bc0-493c-bec2-fd96147be1ef" />
