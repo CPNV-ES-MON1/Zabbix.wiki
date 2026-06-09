@@ -34,7 +34,7 @@ La fréquence est configurée à **1 minute** dans le fichier de configuration :
 
 ```bash
 tail -f /var/log/zabbix/zabbix_agent2.log | grep "passive check"
-
+```
 ---
 
 ## Scénario (mise en charge de la ram)
