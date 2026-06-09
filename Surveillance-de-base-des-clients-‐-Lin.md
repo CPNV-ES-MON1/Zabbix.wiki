@@ -80,7 +80,7 @@ ss -tlnp | grep 10050
 
 **Résultat :**
 ```
-LISTEN 0 4096 *:10050 *:* users:(("zabbix_agent2",pid=18225,fd=8))
+LISTEN 0      4096               *:10050            *:*
 ```
 
 ---
