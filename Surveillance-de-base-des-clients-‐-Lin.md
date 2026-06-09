@@ -55,12 +55,8 @@ stress --vm 1 --vm-bytes 500M --timeout 60s
 ```
 
 ### Then
-- La RAM disponible chute visiblement sur le graphique Zabbix
-- Le dashboard s'adapte en temps réel (mise à jour chaque minute)
-- Après 60 secondes, la RAM remonte à sa valeur normale
-
 Pour voir l'évolution en temps réel :
-**Monitoring → Hosts → MON-CLI-LIN → Graphs → Available memory**
+**Monitoring → Hosts → MON-CLI-LIN → Graphs 
 
 ---
 
