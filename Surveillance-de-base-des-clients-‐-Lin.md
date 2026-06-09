@@ -100,16 +100,6 @@ grep "DebugLevel" /etc/zabbix/zabbix_agent2.conf
 tail -f /var/log/zabbix/zabbix_agent2.log
 ```
 
-**Exemple de transactions visibles :**
-```
-[101] In refreshActiveChecks() from 10.229.32.236:10051
-[101] End of refreshActiveChecks() from 10.229.32.236:10051
-[101] In sendHeartbeatMsg() from 10.229.32.236:10051
-received passive check request from "10.229.32.236"
-executing direct exporter task for key 'system.cpu.util[,idle]'
-executed direct exporter task for key 'system.cpu.util[[idle]]'
-```
-
 ---
 
 ### Blocage du pare-feu et identification des erreurs
