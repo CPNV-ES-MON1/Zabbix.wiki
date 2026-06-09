@@ -33,10 +33,7 @@ Les métriques sont visibles dans **Monitoring → Hosts → MON-CLI-LIN → Lat
 La fréquence est configurée à **1 minute** dans le fichier de configuration :
 
 ```bash
-grep "UpdateInterval\|RefreshActiveChecks" /etc/zabbix/zabbix_agent2.conf
-```
-
-Les items dans Zabbix sont configurés avec `Update interval: 1m`.
+tail -f /var/log/zabbix/zabbix_agent2.log | grep "passive check"
 
 ---
 
