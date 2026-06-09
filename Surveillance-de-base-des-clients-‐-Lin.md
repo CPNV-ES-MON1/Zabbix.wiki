@@ -14,11 +14,11 @@ L'agent Zabbix est installé sur le client et communique avec le serveur Zabbix 
 
 En listant les hosts dans Zabbix (**Monitoring → Hosts**), on voit bien le serveur ainsi que les deux clients :
 
-| Hostname | IP | Template |
-|---|---|---|
-| Zabbix server | 127.0.0.1 | Linux by Zabbix agent |
-| MON-CLI-LIN | 10.229.32.202 | Linux by Zabbix agent |
-| MON-CLI-WIN | 10.229.33.58 | Windows by Zabbix agent |
+| Hostname | IP | 
+|---|---|
+| Zabbix server | 127.0.0.1 | 
+| MON-CLI-LIN | 10.229.32.202 | 
+| MON-CLI-WIN | 10.229.33.58 |
 
 ---
 
