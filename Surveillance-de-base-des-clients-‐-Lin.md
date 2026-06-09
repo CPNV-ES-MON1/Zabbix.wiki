@@ -171,7 +171,3 @@ mysql -u zabbix -p zabbix -e "SELECT itemid, clock, value FROM history LIMIT 5;"
 +--------+------------+--------------------+
 ```
 
-Les données sont stockées avec :
-- **itemid** : identifiant de la métrique
-- **clock** : timestamp Unix de la mesure
-- **value** : valeur de la métrique collectée
