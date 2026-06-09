@@ -26,20 +26,6 @@ En listant les hosts dans Zabbix (**Monitoring → Hosts**), on voit bien le ser
 
 Les métriques sont visibles dans **Monitoring → Hosts → MON-CLI-LIN → Latest data**.
 
-Pour vérifier que l'agent collecte bien ces métriques, on peut regarder les logs :
-
-```bash
-tail -20 /var/log/zabbix/zabbix_agent2.log
-```
-
-On voit les requêtes passives du serveur pour les métriques CPU, RAM et disques :
-
-```
-received passive check request: "vm.memory.size[available]"
-received passive check request: "system.cpu.util[,idle]"
-received passive check request: "vfs.fs.get"
-```
-
 ---
 
 ### Fréquence de récupération des métriques ≤ 1 min
