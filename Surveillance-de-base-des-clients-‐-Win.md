@@ -107,9 +107,6 @@ En bloquant le port 10050 via le pare-feu Windows, le serveur ne peut plus conta
 **Erreur visible dans Zabbix :**
 Le bouton ZBX passe en **rouge** dans Monitoring → Hosts avec le message :
 ```
-Windows: Zabbix agent is not available 
-
-**Erreur visible dans le serveur :**
 tail -50 /var/log/zabbix/zabbix_server.log
 ```
 
