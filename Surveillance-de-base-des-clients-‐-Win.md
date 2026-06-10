@@ -100,19 +100,21 @@ Get-Content "C:\Program Files\Zabbix Agent 2\zabbix_agent2.log" -Wait -Tail 20
 En bloquant le port 10050 via le pare-feu Windows, le serveur ne peut plus contacter l'agent.
 
 **Blocage du port :**
-```powershell
-New-NetFirewallRule -DisplayName "Block Zabbix" -Direction Inbound -Protocol TCP -LocalPort 10050 -Action Block
+```
+/usr/sbin/ufw deny out to 10.229.33.58 port 10050
 ```
 
 **Erreur visible dans Zabbix :**
 Le bouton ZBX passe en **rouge** dans Monitoring → Hosts avec le message :
 ```
-Windows: Zabbix agent is not available (for 3m)
+Windows: Zabbix agent is not available 
+**Erreur visible dans le serveur :**
+tail -50 /var/log/zabbix/zabbix_server.log
 ```
 
 **Rétablissement de la connexion :**
 ```powershell
-Remove-NetFirewallRule -DisplayName "Block Zabbix"
+/usr/sbin/ufw delete deny out to 10.229.33.58 port 10050
 ```
 
 ---
