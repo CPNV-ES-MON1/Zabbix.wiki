@@ -78,8 +78,8 @@ netstat -an | findstr 10050
 
 **Résultat :**
 ```
-TCP    0.0.0.0:10050          0.0.0.0:0              LISTENING
-TCP    10.229.33.58:10050     10.229.32.236:XXXXX    TIME_WAIT
+ TCP    10.229.33.58:10050     10.229.32.236:58940    TIME_WAIT
+ TCP    [::]:10050             [::]:0                 LISTENING
 ```
 
 ---
