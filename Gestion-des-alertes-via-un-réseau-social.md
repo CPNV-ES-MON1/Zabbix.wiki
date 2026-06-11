@@ -37,10 +37,25 @@ sudo tail -f /var/log/zabbix/zabbix_server.log
 En bloquant le port `10050` via `iptables`, le serveur détecte l'indisponibilité de l'agent et le log `temporarily disabling Zabbix agent checks` apparaît.
 
 ```
+Avant le blocage l'agent est joignable, collecte normale
+
 #Input
-sudo iptables -A INPUT -p tcp --dport 10050 -j DROP
+sudo iptables -A OUTPUT -p tcp --dport 10050 -j DROP
+
+#Input
+sudo tail -20 /var/log/zabbix/zabbix_server.log
 #Output
-À compléter
+temporarily disabling Zabbix agent checks on host "Zabbix server": interface unavailable
+
+Après déblocage du port
+
+#Input
+sudo iptables -D OUTPUT -p tcp --dport 10050 -j DROP
+
+#Input
+sudo tail -20 /var/log/zabbix/zabbix_server.log
+#Output
+enabling Zabbix agent checks on host "MON-SRV-LIN": interface became available
 ```
 
 > Le service spécifique de récupération des métriques est identifié et arrêté pour validation.
