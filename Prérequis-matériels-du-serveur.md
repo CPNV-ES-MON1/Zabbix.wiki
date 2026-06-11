@@ -20,15 +20,7 @@ Les deux environnements (dev et staging) utilisent le même schéma : Zabbix Ser
 | RAM | 8 Go |
 | Disque OS | 10 Go |
 | Disque data | 10 Go |
-| Interfaces réseau | 2 ports Ethernet |
- 
-### Connectique réseau
- 
-| Interface | Rôle | Trafic |
-|---|---|---|
-| Port 1 (LAN) | Réseau interne | Agents (10050/10051), MySQL, Docker, Zammad |
-| Port 2 (WAN) | Réseau externe | Frontend web (443), alertes, notifications |
- 
+
 **Sources :**
 - Zabbix Documentation – Hardware requirements (tableau des configurations types) : https://www.zabbix.com/documentation/current/en/manual/installation/requirements
 - Calcul de l'espace disque data (formule officielle : nb valeurs/sec × durée de rétention × ~90 octets/valeur) : https://www.zabbix.com/documentation/current/en/manual/installation/requirements#database-size
@@ -40,15 +32,15 @@ Les deux environnements (dev et staging) utilisent le même schéma : Zabbix Ser
  
 | Composant | Version minimale |
 |---|---|
-| Nginx | 1.24+ |
+| Apache | 2.4+ |
 | PHP-FPM | 8.2+ |
-| MySQL | 8.0+ |
+| MariaDB | 10.11+ |
 | Docker Engine | 24.0+ |
 | Zabbix Server + Frontend + Agent | 7.2 LTS |
  
 **Sources :**
-- Zabbix 7.2 – versions PHP et serveur web supportées (PHP 8.0+ requis, Nginx supporté) : https://www.zabbix.com/documentation/7.2/en/manual/installation/requirements
-- Zabbix 7.2 – MySQL 8.0.X requis (InnoDB obligatoire) : https://www.zabbix.com/documentation/7.2/en/manual/installation/requirements
+- Zabbix 7.0 LTS – versions PHP et serveur web supportées (PHP 8.0+ requis, Nginx supporté) : https://www.zabbix.com/documentation/7.0/en/manual/installation/requirements
+- Zabbix 7.0 LTS – MySQL 8.0.X requis (InnoDB obligatoire) : https://www.zabbix.com/documentation/7.0/en/manual/installation/requirements
 - Docker Engine – prérequis officiels pour Debian : https://docs.docker.com/engine/install/debian/
 - PHP versions supportées : https://www.php.net/supported-versions.php
 ---
@@ -58,8 +50,8 @@ Les deux environnements (dev et staging) utilisent le même schéma : Zabbix Ser
 | Composant | URL |
 |---|---|
 | Zabbix | https://www.zabbix.com/download |
-| Nginx | https://nginx.org/en/download.html |
-| MySQL | https://dev.mysql.com/downloads/mysql/ |
+| Apache | https://httpd.apache.org/download.cgi |
+| MariaDB | https://mariadb.org/download/?t=mariadb&p=mariadb&r=12.3.2&os=windows&cpu=x86_64&pkg=msi&mirror=mva |
 | Docker Engine | https://docs.docker.com/engine/install/debian/ |
 | PHP | https://www.php.net/downloads |
 | Debian 12 "Bookworm" | https://www.debian.org/distrib/ |
@@ -104,13 +96,6 @@ L’environnement Zammad est destiné à une petite infrastructure avec peu d’
 **Sources :**
 -  Zammade System Documentation – Hardware : https://docs.zammad.org/en/latest/prerequisites/hardware.html
 -  Zammade System Documentation – Package Manager : https://docs.zammad.org/en/latest/install/package.html
-
-### Connectique réseau
- 
-| Interface | Rôle | Trafic |
-|---|---|---|
-| Port 1 (LAN) | Réseau interne | Accès agents (80, 443), base de données |
-| Port 2 (WAN) | Réseau externe | Frontend web (443), notifications email |
 
 **Sources :**
 -  Zammade System Documentation – Installation par paquet : https://docs.zammad.org/en/latest/prerequisites/hardware.html
