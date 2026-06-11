@@ -18,7 +18,7 @@ Les deux environnements (dev et staging) utilisent le même schéma : Zabbix Ser
 |---|---|
 | CPU | 4 vCPU |
 | RAM | 8 Go |
-| Disque OS | 20 Go |
+| Disque OS | 10 Go |
 | Disque data | 10 Go |
 | Interfaces réseau | 2 ports Ethernet |
  
@@ -95,9 +95,9 @@ L’environnement Zammad est destiné à une petite infrastructure avec peu d’
  
 | Composant | Dev & Staging |
 |---|---|
-| CPU | 2 vCPU |
+| CPU | 4 vCPU |
 | RAM | 6 Go |
-| Disque OS | 20 Go |
+| Disque OS | 10 Go |
 | Disque data | 10 Go |
 | Interfaces réseau | 2 ports Ethernet |
 
