@@ -1,4 +1,4 @@
-# Validation - Système d'alerte Zabbix → Zammad
+# Validation — Système d'alerte Zabbix → Zammad
  
 ## Scénarios fonctionnels
  
@@ -18,12 +18,17 @@ Les deux scénarios décrits dans la story sont validés :
  
 Vérification des ports ouverts :
  
-```bash
-# Sur la machine cliente (agent)
-ss -tlnp | grep 10050
+**Sur la machine cliente (agent) :**
+```
+root@MON-CLI-LIN:/home/cpnv# ss -tlnp | grep 10050
+LISTEN 0      4096               *:10050            *:*    users:(("zabbix_agent2",pid=657,fd=8))
+```
  
-# Sur le serveur Zabbix
-ss -tlnp | grep 10051
+**Sur le serveur Zabbix :**
+```
+cpnv@MON-SRV-LIN:~$ ss -tlnp | grep 10051
+LISTEN 0      4096         0.0.0.0:10051      0.0.0.0:*
+LISTEN 0      4096            [::]:10051         [::]:*
 ```
  
 ---
@@ -80,103 +85,105 @@ Extrait observé lors des tests (collecte passive depuis le serveur `10.229.32.2
 | `received passive check request from "10.229.32.236"` | Le serveur Zabbix interroge le client sur TCP 10050 |
 | `refreshActiveChecks() from 10.229.32.236:10051` | L'agent récupère la liste des checks actifs depuis le serveur sur TCP 10051 |
 | `sendHeartbeatMsg() from 10.229.32.236:10051` | L'agent envoie un heartbeat au serveur toutes les ~60s |
-| `Executing command:'systemctl is-active cron'` | Exemple de check système — l'agent exécute une commande locale et retourne le résultat |
+| `Executing command:'systemctl is-active cron'` | Exemple de check système : l'agent exécute une commande locale et retourne le résultat |
  
 ### Logs Zammad (réception du webhook)
  
-> **Note** : le nom du conteneur est `zammad-docker-compose-zammad-railsserver-1`.
+> **Note** : le nom du conteneur railsserver est `zammad-docker-compose-zammad-railsserver-1`.
  
 ```bash
 docker logs zammad-docker-compose-zammad-railsserver-1 --follow
 ```
  
-Pour lister tous les conteneurs Zammad disponibles :
- 
-```bash
-docker ps --filter name=zammad
-```
- 
-Extrait observé au démarrage du conteneur websocket :
+Liste complète des conteneurs Zammad observée :
  
 ```
-I, [2026-06-05T17:22:17.273362#1]  INFO -- : Using memcached as Rails cache store.
-I, [2026-06-05T17:22:17.273602#1]  INFO -- : Using the Redis back end for Zammad's web socket session store.
-I, [2026-06-05T17:22:20.522132#1]  INFO -- : ActionCable is configured to accept requests from http://10.229.33.49:8080.
+CONTAINER ID   IMAGE                              NAMES
+ee341d9b8428   ghcr.io/zammad/zammad:7.0.1-0048   zammad-docker-compose-zammad-nginx-1
+c657ee53243e   ghcr.io/zammad/zammad:7.0.1-0048   zammad-docker-compose-zammad-railsserver-1
+4bd6a7f41cd9   ghcr.io/zammad/zammad:7.0.1-0048   zammad-docker-compose-zammad-scheduler-1
+3065f9c734e0   ghcr.io/zammad/zammad:7.0.1-0048   zammad-docker-compose-zammad-websocket-1
+dc7e86254948   ghcr.io/zammad/zammad:7.0.1-0048   zammad-docker-compose-zammad-backup-1
+0f2a2772a1ed   postgres:17.10-alpine               zammad-docker-compose-zammad-postgresql-1
+9eed1ce08afc   memcached:1.6.42-alpine             zammad-docker-compose-zammad-memcached-1
+3627236f07e9   redis:8.6.3-alpine                  zammad-docker-compose-zammad-redis-1
+75c28152be30   elasticsearch:9.4.1                 zammad-docker-compose-zammad-elasticsearch-1
+```
+ 
+Extrait observé lors de la création et résolution d'un ticket via Zabbix :
+ 
+```
+I, [2026-06-11T11:14:55.003391#1]  INFO -- : Execute trigger
+    (Zabbix - Résoudre ticket sur Resolved/4) for this object (Ticket:173/Loop:1)
+I, [2026-06-11T11:14:55.211733#1]  INFO -- : Completed 201 Created in 425ms
+    (ActiveRecord: 279.4ms (158 queries, 26 cached))
 ```
  
 | Ligne de log | Signification |
 |---|---|
-| `Using memcached as Rails cache store` | Zammad utilise Memcached pour le cache applicatif |
-| `Using the Redis back end` | Les sessions websocket sont stockées dans Redis |
-| `ActionCable is configured to accept requests from http://10.229.33.49:8080` | Zammad accepte les connexions sur l'IP et le port configurés |
+| `Execute trigger (Zabbix - Résoudre ticket sur Resolved/4)` | Le trigger Zammad détecte la résolution et change l'état du ticket |
+| `Ticket:173` | Identifiant du ticket mis à jour |
+| `Completed 201 Created` | Réponse HTTP 201 — le ticket a bien été créé par le webhook Zabbix |
  
 ---
  
-## Validation par blocage du pare-feu
+## Validation par blocage du service de collecte
  
-### Côté client — bloquer le port de l'agent
+> **Note** : `iptables` n'est pas disponible sur cette machine. La validation se fait en arrêtant directement le service **zabbix-agent2**, ce qui produit le même comportement observable côté serveur.
  
-```bash
-# Bloquer le port 10050
-iptables -A INPUT -p tcp --dport 10050 -j DROP
-```
- 
-Les logs Zabbix Server confirment la perte de connexion en plusieurs étapes :
- 
-| Ligne de log | Signification |
-|---|---|
-| `failed: first network error, wait for 15 seconds` | Première tentative échouée, Zabbix attend 15s |
-| `failed: another network error, wait for 15 seconds` | Deuxième échec, retente toutes les 15s |
-| `temporarily disabling Zabbix agent checks on host` | L'agent est déclaré indisponible |
- 
-### Rétablissement
+### Arrêt de l'agent — simulation de blocage
  
 ```bash
-iptables -D INPUT -p tcp --dport 10050 -j DROP
-```
- 
-Les logs confirment la reprise automatique :
- 
-| Ligne de log | Signification |
-|---|---|
-| `enabling Zabbix agent checks on host: interface became available` | Zabbix détecte le retour de l'agent |
-| `resuming Zabbix agent checks on host: connection restored` | La collecte reprend normalement |
- 
----
- 
-## Arrêt du service de collecte des métriques
- 
-> **Note** : le service installé est **zabbix-agent2**, pas `zabbix-agent`.
- 
-```bash
-# Vérifier le statut
-systemctl status zabbix-agent2
- 
-# Arrêter pour démonstration
 systemctl stop zabbix-agent2
 ```
  
 Côté agent, la collecte s'arrête immédiatement — plus aucune ligne `received passive check request` ni `refreshActiveChecks` n'apparaît dans le log.
  
-Côté serveur, le comportement dans les logs est identique au blocage pare-feu :
-`first network error` → `another network error` → `interface unavailable`
+Côté serveur Zabbix, les logs confirment la perte de connexion en plusieurs étapes :
  
-Dans Zabbix Web : **Monitoring → Hosts** — la machine passe en rouge, le statut **ZBX** est grisé, une alerte "Zabbix agent is not available" est levée.
+```
+821:20260611:114543.390 Zabbix agent item "system.swap.size[,free]" on host "MON-CLI-LIN" failed: first network error, wait for 15 seconds
+821:20260611:114558.392 Zabbix agent item "vm.memory.size[pavailable]" on host "MON-CLI-LIN" failed: another network error, wait for 15 seconds
+821:20260611:114613.390 Zabbix agent item "vm.memory.size[total]" on host "MON-CLI-LIN" failed: another network error, wait for 15 seconds
+821:20260611:114628.390 temporarily disabling Zabbix agent checks on host "MON-CLI-LIN": interface unavailable
+```
+ 
+| Ligne de log | Signification |
+|---|---|
+| `first network error, wait for 15 seconds` | Première tentative échouée, Zabbix attend 15s |
+| `another network error, wait for 15 seconds` | Échecs suivants, retente toutes les 15s |
+| `temporarily disabling Zabbix agent checks` | L'agent est déclaré indisponible après plusieurs échecs |
+ 
+Dans Zabbix Web : **Monitoring → Hosts**, la machine passe en rouge, le statut **ZBX** est grisé, une alerte "Zabbix agent is not available" est levée.
+ 
+### Rétablissement
  
 ```bash
-# Relancer le service
 systemctl start zabbix-agent2
 ```
+ 
+Les logs confirment la reprise automatique :
+ 
+```
+821:20260611:114728.391 enabling Zabbix agent checks on host "MON-CLI-LIN": interface became available
+821:20260611:114732.400 Zabbix agent item "system.cpu.util[,steal]" on host "MON-CLI-LIN" failed: first network error, wait for 15 seconds
+821:20260611:114747.392 resuming Zabbix agent checks on host "MON-CLI-LIN": connection restored
+```
+ 
+| Ligne de log | Signification |
+|---|---|
+| `interface became available` | Zabbix détecte le retour de l'agent |
+| `first network error` | Délai de reconnexion normal au redémarrage |
+| `connection restored` | La collecte est entièrement reprise |
  
 ---
  
 ## Persistance des données
  
-### Base de données Zabbix (PostgreSQL / MySQL)
+### Base de données Zabbix (MariaDB 10.11)
  
 ```bash
-docker exec -it zabbix-mysql mysql -u zabbix -p zabbix
-# ou PostgreSQL selon le déploiement
+mysql -u zabbix -p zabbix
 ```
  
 ```sql
@@ -185,21 +192,69 @@ SELECT eventid, clock, name, severity
 FROM events
 ORDER BY clock DESC
 LIMIT 5;
- 
--- Historique des valeurs collectées
-SELECT itemid, clock, value
-FROM history
-ORDER BY clock DESC
-LIMIT 10;
- 
--- Alertes envoyées (dont le webhook Zammad)
-SELECT alertid, clock, subject, status
-FROM alerts
-ORDER BY clock DESC
-LIMIT 5;
 ```
  
-Chaque alerte Zabbix génère une entrée dans `events` et une entrée dans `alerts` correspondant à l'envoi du webhook vers Zammad.
+Résultat observé :
+ 
+```
++---------+------------+--------------------------------------------------------------------------+----------+
+| eventid | clock      | name                                                                     | severity |
++---------+------------+--------------------------------------------------------------------------+----------+
+|     723 | 1781169294 | Linux: Zabbix agent is not available (for 3m)                            |        0 |
+|     720 | 1781169240 | Windows: "AppXSvc" is not running (startup type automatic)               |        3 |
+|     719 | 1781168967 | Windows: "StateRepository" is not running (startup type automatic)       |        3 |
+|     717 | 1781168820 | Windows: "AppXSvc" is not running (startup type automatic)               |        0 |
+|     716 | 1781168787 | Windows: "StateRepository" is not running (startup type automatic)       |        0 |
++---------+------------+--------------------------------------------------------------------------+----------+
+```
+ 
+L'**eventid 723** correspond directement à l'arrêt du service `zabbix-agent2` effectué lors du test. L'indisponibilité de l'agent Linux a bien été enregistrée en base.
+ 
+Chaque alerte Zabbix génère une entrée dans `events` correspondant à l'envoi du webhook vers Zammad.
+ 
+> **Note** : la table `history` est volumineuse (~20s de réponse). Pour une consultation rapide, filtrer par hôte et par clé d'item.
+ 
+Extrait observé sur la table `history` :
+ 
+```
++--------+------------+----------------------+
+| itemid | clock      | value                |
++--------+------------+----------------------+
+|  50986 | 1781171686 |             0.039558 |
+|  23266 | 1781171686 |                    0 |
+|  23625 | 1781171685 |   21.355084158881994 |
+|  50985 | 1781171685 |             0.000197 |
+|  23264 | 1781171684 |                    0 |
+|  50804 | 1781171684 |                  100 |
+|  50866 | 1781171683 |   2.0800004983681197 |
+|  50864 | 1781171683 | 0.021350005115461226 |
++--------+------------+----------------------+
+10 rows in set (20.513 sec)
+```
+ 
+Chaque ligne représente une valeur collectée par un item Zabbix à un instant donné (`clock` = timestamp Unix).
+ 
+Extrait observé sur la table `alerts` :
+ 
+```
++---------+------------+--------------------------------------------------------------+--------+
+| alertid | clock      | subject                                                      | status |
++---------+------------+--------------------------------------------------------------+--------+
+|     594 | 1781169294 | Service rétabli                                              |      1 |
+|     593 | 1781169294 | Problem resolved: Linux: Zabbix agent is not available (for 3m) |   1 |
+|     592 | 1781169240 | Interruption de service                                      |      1 |
+|     591 | 1781169240 | Windows: "AppXSvc" is not running (startup type automatic)   |      1 |
+|     590 | 1781168967 | Interruption de service                                      |      1 |
++---------+------------+--------------------------------------------------------------+--------+
+```
+ 
+| Champ | Signification |
+|---|---|
+| `alertid 593` | Webhook de résolution envoyé à Zammad pour l'indisponibilité de l'agent Linux |
+| `alertid 594` | Notification "Service rétabli" envoyée au même moment |
+| `status 1` | Alerte envoyée avec succès (0 = échec, 1 = succès) |
+ 
+Les alertids 593 et 594 correspondent exactement au même `clock` que l'eventid 723, preuve que l'événement Zabbix, l'alerte et le ticket Zammad sont tous liés au même incident.
  
 Le **housekeeper** confirme la gestion de la persistance. Extrait observé :
  
@@ -214,8 +269,6 @@ housekeeper [deleted 172 hist/trends, 0 items/triggers, 0 events, 1 problems, 0 
 | `1 problems` | 1 problème résolu purgé de la table active |
 | `idle for 1 hour(s)` | Le housekeeper tourne toutes les heures |
  
-Cela prouve que les données sont bien persistées en base SQL et gérées par le moteur de rétention de Zabbix.
- 
 ### Base de données Zammad (PostgreSQL)
  
 ```bash
@@ -229,7 +282,26 @@ SELECT id, title, state_id, created_at
 FROM tickets
 ORDER BY created_at DESC
 LIMIT 5;
+```
  
+Résultat observé :
+ 
+```
+ id  | title                                                                       | state_id | created_at
+-----+-----------------------------------------------------------------------------+----------+-------------------------
+ 179 | Windows: "AppXSvc" is not running (startup type automatic)                  |        1 | 2026-06-11 09:14:00.516
+ 178 | Windows: "StateRepository" is not running (startup type automatic)          |        1 | 2026-06-11 09:09:27.575
+ 177 | Windows: "AppXSvc" is not running (startup type automatic)                  |        7 | 2026-06-11 08:40:00.853
+ 176 | Windows: "StateRepository" is not running (startup type automatic)          |        7 | 2026-06-11 08:36:28.071
+ 175 | Windows: "StateRepository" is not running (startup type automatic)          |        7 | 2026-06-11 07:42:27.647
+```
+ 
+| `state_id` | Signification |
+|---|---|
+| `1` | Ticket ouvert (Problem) |
+| `7` | Ticket résolu (Resolved) |
+ 
+```sql
 -- Articles contenus dans les tickets (messages)
 SELECT id, ticket_id, subject, created_at
 FROM ticket_articles
@@ -237,14 +309,26 @@ ORDER BY created_at DESC
 LIMIT 5;
 ```
  
-Chaque événement Zabbix correspond à un ticket dans la table `tickets` de Zammad, avec ses articles dans `ticket_articles`.
+Résultat observé :
+ 
+```
+ id  | ticket_id | subject                                                                                    | created_at
+-----+-----------+--------------------------------------------------------------------------------------------+-------------------------
+ 446 |       173 | Problem resolved: Linux: Zabbix agent is not available (for 3m)                            | 2026-06-11 09:14:54.858
+ 445 |       179 | Windows: "AppXSvc" is not running (startup type automatic)                                 | 2026-06-11 09:14:00.599
+ 444 |       178 | Windows: "StateRepository" is not running (startup type automatic)                         | 2026-06-11 09:09:27.669
+ 443 |       177 | Problem resolved: Windows: "AppXSvc" is not running (startup type automatic)               | 2026-06-11 09:07:00.530
+ 442 |       176 | Problem resolved: Windows: "StateRepository" is not running (startup type automatic)       | 2026-06-11 09:06:27.844
+```
+ 
+L'article **id 446** confirme la résolution automatique du ticket Linux (ticket_id 173), l'article `Problem resolved: Linux: Zabbix agent is not available` a été créé automatiquement par le webhook de résolution Zabbix. Les `state_id 7` dans la table `tickets` et les articles `Problem resolved:` dans `ticket_articles` prouvent que la chaîne complète ouverture → résolution fonctionne et est persistée en base.
  
 ---
  
 ## Résumé de la chaîne complète
  
 ```
-Machine cliente (MON-CLI-LIN)
+Machine cliente (MON-CLI-LIN / docker-zabbix)
     │  (métrique anormale détectée par zabbix-agent2)
     │
     ├──TCP 10050──► Zabbix Server (checks passifs)
@@ -256,15 +340,12 @@ Machine cliente (MON-CLI-LIN)
                           │
                           ▼
                     Zammad (10.229.33.49:8080)
-                          │  railsserver → postgresql
-                          ▼
-                   Ticket créé (état : Problem)
+                    railsserver → 201 Created ✅
                           │
               (résolution de l'incident)
                           │
-                   HTTP PUT :8080/api/v1/tickets/{id}
+                   Trigger: Zabbix - Résoudre ticket sur Resolved
                           │
                           ▼
-                   Ticket mis à jour (état : Resolved)
+                   Ticket mis à jour (état : Resolved) ✅
 ```
- 
