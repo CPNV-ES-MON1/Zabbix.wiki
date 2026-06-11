@@ -1,4 +1,4 @@
-# Validation — Système d'alerte Zabbix → Zammad
+# Validation - Système d'alerte Zabbix → Zammad
  
 ## Scénarios fonctionnels
  
@@ -123,7 +123,7 @@ I, [2026-06-11T11:14:55.211733#1]  INFO -- : Completed 201 Created in 425ms
 |---|---|
 | `Execute trigger (Zabbix - Résoudre ticket sur Resolved/4)` | Le trigger Zammad détecte la résolution et change l'état du ticket |
 | `Ticket:173` | Identifiant du ticket mis à jour |
-| `Completed 201 Created` | Réponse HTTP 201 — le ticket a bien été créé par le webhook Zabbix |
+| `Completed 201 Created` | Réponse HTTP 201 : le ticket a bien été créé par le webhook Zabbix |
  
 ---
  
@@ -131,13 +131,13 @@ I, [2026-06-11T11:14:55.211733#1]  INFO -- : Completed 201 Created in 425ms
  
 > **Note** : `iptables` n'est pas disponible sur cette machine. La validation se fait en arrêtant directement le service **zabbix-agent2**, ce qui produit le même comportement observable côté serveur.
  
-### Arrêt de l'agent — simulation de blocage
+### Arrêt de l'agent : simulation de blocage
  
 ```bash
 systemctl stop zabbix-agent2
 ```
  
-Côté agent, la collecte s'arrête immédiatement — plus aucune ligne `received passive check request` ni `refreshActiveChecks` n'apparaît dans le log.
+Côté agent, la collecte s'arrête immédiatement : plus aucune ligne `received passive check request` ni `refreshActiveChecks` n'apparaît dans le log.
  
 Côté serveur Zabbix, les logs confirment la perte de connexion en plusieurs étapes :
  
