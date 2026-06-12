@@ -147,7 +147,7 @@ Les métriques collectées sont stockées dans la base de données **MySQL** du 
 
 **Vérification depuis le serveur Zabbix :**
 ```sql
-mysql -u zabbix -p zabbix -e "SELECT itemid, clock, value FROM history LIMIT 5;"
+mysql -u zabbix -p zabbix -e 'SELECT itemid, FROM_UNIXTIME(clock) as datetime, value FROM history ORDER BY clock DESC LIMIT 5;'
 ```
 
 **Résultat :**
