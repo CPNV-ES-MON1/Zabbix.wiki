@@ -8,7 +8,7 @@
 - **Zabbix Agent 2** : Go (7.0.26 LTS) — go1.24.10
 - **Apache Frontend** : PHP 8.2.31 + Apache 2.4
 - **MariaDB** : C/C++ (10.11.14)
- 
+
 ---
  
 ## ZAMMAD
