@@ -84,7 +84,9 @@ L'agent Zabbix utilise le protocole **TCP sur le port 10050** pour les checks pa
 ```bash
 ss -tlnp | grep 10050
 ```
-
+```bash
+tcpdump port 10050
+```
 **Résultat :**
 ```
 LISTEN 0      4096               *:10050            *:*
