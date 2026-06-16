@@ -75,13 +75,19 @@ L'agent Zabbix utilise le protocole **TCP sur le port 10050**.
 ```powershell
 netstat -an | findstr 10050
 ```
+```powershell
+while ($true) { netstat -an | findstr 10050; Start-Sleep -Seconds 2; Clear-Host }
+```
 
 **Résultat :**
 ```
  TCP    10.229.33.58:10050     10.229.32.236:58940    TIME_WAIT
  TCP    [::]:10050             [::]:0                 LISTENING
 ```
-
+```
+  TCP    0.0.0.0:10050          0.0.0.0:0              LISTENING
+  TCP    10.229.33.58:10050     10.229.32.236:43404    TIME_WAIT
+```
 ---
 
 ### Logs des transactions client-serveur
