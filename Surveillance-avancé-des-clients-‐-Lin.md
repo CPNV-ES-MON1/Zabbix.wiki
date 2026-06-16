@@ -78,7 +78,7 @@ systemctl status cron
 
 ### Protocole et ports validés
 
-L'agent Zabbix utilise le protocole **TCP sur le port 10050** pour les checks passifs et le port **10051** pour les checks actifs et les remote commands.
+L'agent Zabbix utilise le protocole **TCP sur le port 10050** pour les checks passifs.
 
 **Vérification :**
 ```bash
@@ -91,7 +91,11 @@ tcpdump port 10050
 ```
 LISTEN 0      4096               *:10050            *:*
 ```
-
+```
+listening on ens18, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+10:46:48.390307 IP mon-srv-lin.cpnv.ch.34154 > mon-cli-lin.cpnv.ch.zabbix-agent: Flags [S], seq 4180969768, win 64240, options [mss 1460,sackOK,TS val 3778959974 ecr 0,nop,wscale 7], length 0
+10:46:48.390337 IP mon-cli-lin.cpnv.ch.zabbix-agent > mon-srv-lin.cpnv.ch.34154: Flags [S.], seq 2002706340, ack 4180969769, win 65160, options [mss 1460,sackOK,TS val 4214266448 ecr 3778959974,nop,wscale 7], length 0
+```
 ---
 
 ### Logs des transactions client-serveur
