@@ -81,9 +81,7 @@ systemctl status cron
 L'agent Zabbix utilise le protocole **TCP sur le port 10050**.
 
 **Vérification que le port écoute :**
-```bash
-ss -tlnp | grep 10050
-```
+
 ```bash
 tcpdump port 10050
 ```
