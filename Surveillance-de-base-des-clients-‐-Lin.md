@@ -113,7 +113,7 @@ sudo iptables -A INPUT -p tcp --dport 10050 -j DROP
 **Erreur visible dans Zabbix :**
 Le bouton ZBX passe en **rouge** dans Monitoring → Hosts avec le message :
 ```
-Linux: Zabbix agent is not available (for 3m)
+sudo tail -f /var/log/zabbix/zabbix_server.log | grep "MON-CLI-LIN"
 ```
 
 **Rétablissement de la connexion :**
