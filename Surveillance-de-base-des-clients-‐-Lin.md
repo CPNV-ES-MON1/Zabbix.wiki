@@ -107,8 +107,8 @@ En bloquant le port 10050 via ufw, le serveur ne peut plus contacter l'agent.
 
 **Blocage du port :**
 ```bash
-/usr/sbin/ufw enable
-/usr/sbin/ufw deny 10050/tcp
+sudo /usr/sbin/ufw enable
+sudo /usr/sbin/ufw deny 10050/tcp
 ```
 
 **Erreur visible dans Zabbix :**
@@ -119,7 +119,7 @@ Linux: Zabbix agent is not available (for 3m)
 
 **Rétablissement de la connexion :**
 ```bash
-/usr/sbin/ufw delete deny 10050/tcp
+sudo /usr/sbin/ufw delete deny 10050/tcp
 ```
 
 ---
