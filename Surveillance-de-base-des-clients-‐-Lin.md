@@ -153,19 +153,19 @@ Les métriques collectées sont stockées dans la base de données **MySQL** du 
 
 **Vérification depuis le serveur Zabbix :**
 ```sql
-mysql -u zabbix -p zabbix -e 'SELECT itemid, FROM_UNIXTIME(clock) as datetime, value FROM history ORDER BY clock DESC LIMIT 5;'
+mysql -u zabbix -pzabbix zabbix -e "SELECT h.host, i.name, FROM_UNIXTIME(hi.clock) as datetime, hi.value FROM history hi JOIN items i ON hi.itemid=i.itemid JOIN hosts h ON i.hostid=h.hostid WHERE h.host='MON-CLI-LIN' ORDER BY hi.clock DESC LIMIT 5;"
 ```
 
 **Résultat :**
 ```
-+--------+---------------------+---------------------+
-| itemid | datetime            | value               |
-+--------+---------------------+---------------------+
-|  50794 | 2026-06-12 09:23:34 |            0.116959 |
-|  50793 | 2026-06-12 09:23:33 |                   0 |
-|  23253 | 2026-06-12 09:23:33 | 0.28706518068220194 |
-|  51033 | 2026-06-12 09:23:33 |           99.510908 |
-|  51037 | 2026-06-12 09:23:33 |  0.4890919999999994 |
-+--------+---------------------+---------------------+
++-------------+------------------+---------------------+----------+
+| host        | name             | datetime            | value    |
++-------------+------------------+---------------------+----------+
+| MON-CLI-LIN | CPU user time    | 2026-06-17 14:09:55 | 0.041698 |
+| MON-CLI-LIN | CPU system time  | 2026-06-17 14:09:54 | 0.016679 |
+| MON-CLI-LIN | CPU steal time   | 2026-06-17 14:09:53 |  0.00834 |
+| MON-CLI-LIN | CPU softirq time | 2026-06-17 14:09:52 |        0 |
+| MON-CLI-LIN | CPU nice time    | 2026-06-17 14:09:51 |        0 |
++-------------+------------------+---------------------+----------+
 ```
 
