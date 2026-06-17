@@ -33,7 +33,8 @@ Les métriques sont visibles dans **Monitoring → Hosts → MON-CLI-WIN → Lat
 La fréquence est configurée à **1 minute**. Pour le vérifier depuis le client Windows :
 
 ```powershell
-Get-Content "C:\Program Files\Zabbix Agent 2\zabbix_agent2.log" | Select-String "passive check" | Select-Object -Last 20
+Get-Content "C:\Program Files\Zabbix Agent 2\zabbix_agent2.log" -Wait |
+    Select-String "passive check"
 ```
 
 ---
