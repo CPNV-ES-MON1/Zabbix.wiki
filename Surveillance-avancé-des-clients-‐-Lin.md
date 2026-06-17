@@ -78,9 +78,9 @@ systemctl status cron
 
 ### Protocole et ports validés
 
-L'agent Zabbix utilise le protocole **TCP sur le port 10050** pour les checks passifs.
+L'agent Zabbix utilise le protocole **TCP sur le port 10050**.
 
-**Vérification :**
+**Vérification que le port écoute :**
 ```bash
 ss -tlnp | grep 10050
 ```
@@ -100,51 +100,51 @@ listening on ens18, link-type EN10MB (Ethernet), snapshot length 262144 bytes
 
 ### Logs des transactions client-serveur
 
-Les transactions sont visibles dans les logs de l'agent avec DebugLevel=4.
+Les transactions entre MON-CLI-LIN et le serveur 10.229.32.236 sont visibles dans les logs avec DebugLevel=4.
 
-**Visualisation des logs :**
+**Activation du debug dans la config :**
 ```bash
-tail -f /var/log/zabbix/zabbix_agent2.log | grep "passive check\|system.run"
+grep "DebugLevel" /etc/zabbix/zabbix_agent2.conf
+# DebugLevel=4
 ```
 
-**Exemple de transaction montrant le redémarrage automatique de cron :**
-```
-received passive check request from "10.229.32.236": "system.run[systemctl is-active cron]"
-[SystemRun] Executing command:'systemctl is-active cron'
-[SystemRun] command:'systemctl is-active cron' length:6 output:'active'
+**Visualisation des logs en temps réel :**
+```bash
+sudo tail -f /var/log/zabbix/zabbix_agent2.log
 ```
 
 ---
 
 ### Blocage du pare-feu et identification des erreurs
 
-**Blocage depuis le serveur Zabbix :**
+En bloquant le port 10050 via ufw, le serveur ne peut plus contacter l'agent.
+
+**Blocage du port :**
 ```bash
-/usr/sbin/ufw enable
-/usr/sbin/ufw deny 10050/tcp
+sudo iptables -A INPUT -p tcp --dport 10050 -j DROP
 ```
 
 **Erreur visible dans Zabbix :**
 Le bouton ZBX passe en **rouge** dans Monitoring → Hosts avec le message :
 ```
-Linux: Zabbix agent is not available (for 3m)
+sudo tail -f /var/log/zabbix/zabbix_server.log | grep "MON-CLI-LIN"
 ```
-
-**Erreur visible dans les logs du serveur :**
 ```bash
-tail -50 /var/log/zabbix/zabbix_server.log
+ss -tlnp | grep 10050
 ```
-
-**Rétablissement :**
 ```bash
-/usr/sbin/ufw delete deny 10050/tcp
+tcpdump port 10050
+```
+**Rétablissement de la connexion :**
+```bash
+sudo iptables -D INPUT -p tcp --dport 10050 -j DROP
 ```
 
 ---
 
 ### Service de récupération des métriques arrêté
 
-En arrêtant `zabbix-agent2`, le serveur ne peut plus récupérer les métriques ni exécuter les remote commands.
+En arrêtant le service `zabbix-agent2`, le serveur ne peut plus récupérer les métriques.
 
 **Arrêt du service :**
 ```bash
@@ -157,7 +157,8 @@ systemctl status zabbix-agent2
 ss -tlnp | grep 10050
 ```
 
-**Rétablissement :**
+Le bouton ZBX passe en rouge dans Zabbix. Pour rétablir :
+
 ```bash
 systemctl start zabbix-agent2
 systemctl status zabbix-agent2
@@ -167,22 +168,22 @@ systemctl status zabbix-agent2
 
 ### Persistance des données
 
-Les métriques et l'historique des triggers sont stockés dans la base de données **MySQL** du serveur Zabbix.
+Les métriques collectées sont stockées dans la base de données **MySQL** du serveur Zabbix dans la table `history`.
 
 **Vérification depuis le serveur Zabbix :**
 ```sql
-mysql -u zabbix -p zabbix -e 'SELECT itemid, FROM_UNIXTIME(clock) as datetime, value FROM history ORDER BY clock DESC LIMIT 5;'
+mysql -u zabbix -pzabbix zabbix -e "SELECT h.host, i.name, FROM_UNIXTIME(hi.clock) as datetime, hi.value FROM history hi JOIN items i ON hi.itemid=i.itemid JOIN hosts h ON i.hostid=h.hostid WHERE h.host='MON-CLI-LIN' ORDER BY hi.clock DESC LIMIT 5;"
 ```
 
 **Résultat :**
 ```
-+--------+---------------------+---------------------+
-| itemid | datetime            | value               |
-+--------+---------------------+---------------------+
-|  50794 | 2026-06-12 09:23:34 |            0.116959 |
-|  50793 | 2026-06-12 09:23:33 |                   0 |
-|  23253 | 2026-06-12 09:23:33 | 0.28706518068220194 |
-|  51033 | 2026-06-12 09:23:33 |           99.510908 |
-|  51037 | 2026-06-12 09:23:33 |  0.4890919999999994 |
-+--------+---------------------+---------------------+
++-------------+------------------+---------------------+----------+
+| host        | name             | datetime            | value    |
++-------------+------------------+---------------------+----------+
+| MON-CLI-LIN | CPU user time    | 2026-06-17 14:09:55 | 0.041698 |
+| MON-CLI-LIN | CPU system time  | 2026-06-17 14:09:54 | 0.016679 |
+| MON-CLI-LIN | CPU steal time   | 2026-06-17 14:09:53 |  0.00834 |
+| MON-CLI-LIN | CPU softirq time | 2026-06-17 14:09:52 |        0 |
+| MON-CLI-LIN | CPU nice time    | 2026-06-17 14:09:51 |        0 |
++-------------+------------------+---------------------+----------+
 ```
