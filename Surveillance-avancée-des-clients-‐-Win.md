@@ -82,80 +82,84 @@ Running  W32Time            Windows Time
 
 ### Protocole et ports validés
 
-L'agent Zabbix utilise le protocole TCP sur le port 10050 pour les checks passifs et le port 10051 pour les checks actifs.
+L'agent Zabbix utilise le protocole **TCP sur le port 10050**.
 
-**Vérification :**
-```bash
+**Vérification que le port écoute :**
+```powershell
 netstat -an | findstr 10050
+```
+```powershell
+while ($true) {
+    Clear-Host
+    Get-NetTCPConnection | Where-Object {$_.LocalPort -eq 10050 -or $_.RemotePort -eq 10050}
+    Start-Sleep -Seconds 1
+}
 ```
 
 **Résultat :**
 ```
-LISTEN 0      4096               *:10050            *:*
+ TCP    10.229.33.58:10050     10.229.32.236:58940    TIME_WAIT
+ TCP    [::]:10050             [::]:0                 LISTENING
 ```
-
+```
+ ::                                  10050     ::                                  0          Listen
+10.229.33.58                        10050     10.229.32.236                       48312      TimeWait
+10.229.33.58                        10050     10.229.32.236                       52346      TimeWait
+10.229.33.58                        10050     10.229.32.236                       34792      TimeWait
+```
 ---
 
 ### Logs des transactions client-serveur
 
-Les transactions sont visibles dans les logs de l'agent.
+Les transactions entre MON-CLI-WIN et le serveur 10.229.32.236 sont visibles dans les logs.
 
-**Visualisation des logs :**
-```bash
+**Visualisation des logs en temps réel :**
+```powershell
 Get-Content "C:\Program Files\Zabbix Agent 2\zabbix_agent2.log" -Wait -Tail 20
-```
-
-**Exemple de transaction montrant le redémarrage automatique de cron :**
-```
-received passive check request from "10.229.32.236": "service.info[W32Time,state]"
-executing direct exporter task for key 'service.info[W32Time,state]'
-executed direct exporter task for key 'service.info[[W32Time state]]'
 ```
 
 ---
 
 ### Blocage du pare-feu et identification des erreurs
 
-**Blocage depuis le serveur Zabbix :**
-```bash
-/usr/sbin/ufw deny out to 10.229.33.58 port 10050
+En bloquant le port 10050 via le pare-feu Windows, le serveur ne peut plus contacter l'agent.
+
+**Blocage du port :**
+```
+sudo iptables -A OUTPUT -d 10.0.1.11 -p tcp --dport 10050 -j DROP
 ```
 
 **Erreur visible dans Zabbix :**
 Le bouton ZBX passe en **rouge** dans Monitoring → Hosts avec le message :
 ```
-Linux: Zabbix agent is not available 
-```
-
-**Erreur visible dans les logs du serveur :**
-```bash
 tail -50 /var/log/zabbix/zabbix_server.log
 ```
 
-**Rétablissement :**
-```bash
-/usr/sbin/ufw delete deny out to 10.229.33.58 port 10050
+**Rétablissement de la connexion :**
+```powershell
+sudo iptables -D OUTPUT -d 10.0.1.11 -p tcp --dport 10050 -j DROP
 ```
 
 ---
 
 ### Service de récupération des métriques arrêté
 
-En arrêtant `zabbix-agent2`, le serveur ne peut plus récupérer les métriques ni exécuter les remote commands.
+En arrêtant le service `Zabbix Agent 2`, le serveur ne peut plus récupérer les métriques.
 
 **Arrêt du service :**
-```bash
+```powershell
 Stop-Service "Zabbix Agent 2"
 Get-Service "Zabbix Agent 2"
 ```
 
 **Vérification que le port n'écoute plus :**
-```bash
+```powershell
 netstat -an | findstr 10050
 ```
 
-**Rétablissement :**
-```bash
+Le bouton ZBX passe en rouge dans Zabbix. Pour rétablir :
+
+```powershell
 Start-Service "Zabbix Agent 2"
 Get-Service "Zabbix Agent 2"
 ```
@@ -164,22 +168,22 @@ Get-Service "Zabbix Agent 2"
 
 ### Persistance des données
 
-Les métriques et l'historique des triggers sont stockés dans la base de données **MySQL** du serveur Zabbix.
+Les métriques collectées sont stockées dans la base de données **MySQL** du serveur Zabbix dans la table `history`.
 
 **Vérification depuis le serveur Zabbix :**
 ```sql
-mysql -u zabbix -p zabbix -e 'SELECT itemid, FROM_UNIXTIME(clock) as datetime, value FROM history ORDER BY clock DESC LIMIT 5;'
+mysql -u zabbix -pzabbix zabbix -e "SELECT h.host, i.name, FROM_UNIXTIME(hi.clock) as datetime, hi.value FROM history hi JOIN items i ON hi.itemid=i.itemid JOIN hosts h ON i.hostid=h.hostid WHERE h.host='MON-CLI-WIN' ORDER BY hi.clock DESC LIMIT 5;"
 ```
 
 **Résultat :**
 ```
-+--------+---------------------+---------------------+
-| itemid | datetime            | value               |
-+--------+---------------------+---------------------+
-|  50794 | 2026-06-12 09:23:34 |            0.116959 |
-|  50793 | 2026-06-12 09:23:33 |                   0 |
-|  23253 | 2026-06-12 09:23:33 | 0.28706518068220194 |
-|  51033 | 2026-06-12 09:23:33 |           99.510908 |
-|  51037 | 2026-06-12 09:23:33 |  0.4890919999999994 |
-+--------+---------------------+---------------------+
++-------------+-------------------------------------+---------------------+-------------------+
+| host        | name                                | datetime            | value             |
++-------------+-------------------------------------+---------------------+-------------------+
+| MON-CLI-WIN | Memory utilization                  | 2026-06-17 12:04:46 | 60.58806354761338 |
+| MON-CLI-WIN | FS [Windows(C:)]: Space: Used, in % | 2026-06-17 12:04:43 | 54.10763479848042 |
+| MON-CLI-WIN | 0 C:: Disk write rate               | 2026-06-17 12:04:34 |          1.733208 |
+| MON-CLI-WIN | CPU utilization                     | 2026-06-17 12:04:34 |          1.526583 |
+| MON-CLI-WIN | 0 C:: Disk read rate                | 2026-06-17 12:04:33 |                 0 |
++-------------+-------------------------------------+---------------------+-------------------+
 ```
