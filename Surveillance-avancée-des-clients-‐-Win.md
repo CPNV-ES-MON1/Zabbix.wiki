@@ -156,6 +156,9 @@ Get-Service "Zabbix Agent 2"
 ```powershell
 netstat -an | findstr 10050
 ```
+```bash
+tcpdump port 10050
+```
 
 Le bouton ZBX passe en rouge dans Zabbix. Pour rétablir :
 
