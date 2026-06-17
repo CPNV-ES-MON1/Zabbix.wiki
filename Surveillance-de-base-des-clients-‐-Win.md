@@ -159,18 +159,18 @@ Les métriques collectées sont stockées dans la base de données **MySQL** du 
 
 **Vérification depuis le serveur Zabbix :**
 ```sql
-mysql -u zabbix -p zabbix -e 'SELECT itemid, FROM_UNIXTIME(clock) as datetime, value FROM history ORDER BY clock DESC LIMIT 5;'
+mysql -u zabbix -pzabbix zabbix -e "SELECT h.host, i.name, FROM_UNIXTIME(hi.clock) as datetime, hi.value FROM history hi JOIN items i ON hi.itemid=i.itemid JOIN hosts h ON i.hostid=h.hostid WHERE h.host='MON-CLI-WIN' ORDER BY hi.clock DESC LIMIT 5;"
 ```
 
 **Résultat :**
 ```
-+--------+---------------------+---------------------+
-| itemid | datetime            | value               |
-+--------+---------------------+---------------------+
-|  50794 | 2026-06-12 09:23:34 |            0.116959 |
-|  50793 | 2026-06-12 09:23:33 |                   0 |
-|  23253 | 2026-06-12 09:23:33 | 0.28706518068220194 |
-|  51033 | 2026-06-12 09:23:33 |           99.510908 |
-|  51037 | 2026-06-12 09:23:33 |  0.4890919999999994 |
-+--------+---------------------+---------------------+
++-------------+-------------------------------------+---------------------+-------------------+
+| host        | name                                | datetime            | value             |
++-------------+-------------------------------------+---------------------+-------------------+
+| MON-CLI-WIN | Memory utilization                  | 2026-06-17 12:04:46 | 60.58806354761338 |
+| MON-CLI-WIN | FS [Windows(C:)]: Space: Used, in % | 2026-06-17 12:04:43 | 54.10763479848042 |
+| MON-CLI-WIN | 0 C:: Disk write rate               | 2026-06-17 12:04:34 |          1.733208 |
+| MON-CLI-WIN | CPU utilization                     | 2026-06-17 12:04:34 |          1.526583 |
+| MON-CLI-WIN | 0 C:: Disk read rate                | 2026-06-17 12:04:33 |                 0 |
++-------------+-------------------------------------+---------------------+-------------------+
 ```
