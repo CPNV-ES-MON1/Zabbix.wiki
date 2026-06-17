@@ -1,79 +1,79 @@
-# Système d'alerte Zabbix → Zammad
+# Monitoring Docker via Zabbix Agent2
  
 ## Scénarios fonctionnels
  
-Les deux scénarios décrits dans la story sont validés :
+Les critères d'acceptation de la story sont validés :
  
-- **Ouverture** : une alerte Zabbix crée automatiquement un ticket Zammad avec les informations de la machine (nom, IP, sévérité, détails).
-- **Résolution** : la résolution de l'alerte dans Zabbix passe le ticket Zammad en statut **Resolved**.
+- **Inventaire** : l'hôte Docker (serveur) ainsi que tous les conteneurs en cours d'exécution apparaissent comme nœuds surveillés dans Zabbix.
+- **Métriques** : le CPU, la RAM et l'état des disques sont affichés à la fois pour l'hôte Docker et pour chaque conteneur.
+- **Mise en charge** : une charge CPU/RAM appliquée sur un conteneur spécifique est visible sur le dashboard, qui identifie le conteneur en souffrance sans que les autres conteneurs ne soient affectés de la même manière.
 ---
  
 ## Protocoles et ports utilisés
- 
-| Flux | Protocole | Port | Direction |
-|---|---|---|---|
-| Zabbix Server → Agent | TCP | 10050 | Serveur contacte le client |
-| Agent → Zabbix Server (mode actif) | TCP | 10051 | Client contacte le serveur |
-| Zabbix Server → Zammad (webhook) | HTTP / TCP | 8080 | Serveur contacte Zammad |
- 
 Vérification des ports ouverts :
  
-**Sur la machine cliente (agent) :**
-```
- ss -tlnp | grep 10050
+**Sur la machine Debian 12 hébergeant Docker (agent) :**
+```bash
+ss -tlnp | grep 10050
 ```
  
 **Sur le serveur Zabbix :**
-```
+```bash
 ss -tlnp | grep 10051
+```
+ 
+**Vérification de l'accès de l'agent au socket Docker :**
+```bash
+sudo -u zabbix docker ps
 ```
  
 ---
  
 ## Identification des logs
- 
-### Logs Zabbix Server
- 
-```bash
-sudo tail -f /var/log/zabbix/zabbix_server.log
-``` 
-### Logs Zabbix Agent 2 (machine cliente)
- 
-> **Note** : le service installé est **zabbix-agent2**, le fichier de log est donc `zabbix_agent2.log` et non `zabbix_agentd.log`.
- 
-```bash
-sudo docker logs -f zabbix-agent2
-```
 
-### Logs Zammad (réception du webhook)
- 
-> **Note** : le nom du conteneur railsserver est `zammad-docker-compose-zammad-railsserver-1`.
- 
-```bash
-docker logs zammad-docker-compose-zammad-railsserver-1 --follow
-```
-
----
- 
 ## Vérification des connexions en temps réel
  
 ### Observation du trafic réseau (tcpdump)
  
-**Sur la machine cliente (agent) - port 10050 :**
+**Sur l'hôte Docker (agent) - port 10050 :**
  
 ```bash
 sudo tcpdump -i any -n port 10050
 ```
  
-**Sur le serveur Zabbix - port 10050 :**
+**Sur le serveur Zabbix - port 10050, filtré sur l'IP du client :**
  
 ```bash
 sudo tcpdump -i any -n port 10050 and host 10.0.1.13
 ```
  
+### Logs Zabbix Server
+ 
+```bash
+sudo tail -f /var/log/zabbix/zabbix_server.log
+```
+ 
+### Logs Zabbix Agent2 (hôte Docker, Debian 12)
+ 
+> **Note** : l'agent est installé nativement sur Debian 12 (et non en conteneur). Les logs se consultent donc via le fichier de log natif de l'agent et non via `docker logs`.
+ 
+```bash
+sudo tail -f /var/log/zabbix/zabbix_agent2.log
+```
+ 
+### Logs du plugin Docker de l'agent
+ 
+Le plugin Docker journalise ses erreurs de connexion au daemon (permissions, socket inaccessible, etc.) dans le même fichier `zabbix_agent2.log`. Filtrer sur le mot-clé `docker` :
+ 
+```bash
+sudo grep -i docker /var/log/zabbix/zabbix_agent2.log
+```
+ 
 ---
  
 ## Validation par blocage du service de collecte
+ 
+### Blocage réseau (pare-feu)
  
 ```bash
 # Bloquer toutes les connexions passantes sur le port 10050 et 10051 (depuis le docker)
@@ -92,20 +92,39 @@ sudo iptables -D DOCKER-USER 1
 sudo iptables -D DOCKER-USER 1
 ```
  
-### Arrêt de l'agent : simulation de blocage
+Dans Zabbix Web : **Monitoring → Hosts**, l'hôte passe en rouge, le statut **ZBX** est grisé, une alerte "Zabbix agent is not available" est levée. Les items liés aux conteneurs (LLD Docker) passent également en "Not supported" puisque l'agent ne répond plus.
+ 
+### Arrêt du service de collecte : simulation de blocage
  
 ```bash
 systemctl stop zabbix-agent2
 ```
-
-Dans Zabbix Web : **Monitoring → Hosts**, la machine passe en rouge, le statut **ZBX** est grisé, une alerte "Zabbix agent is not available" est levée.
+ 
+Le comportement observé est identique au blocage réseau côté Zabbix Web, mais les logs diffèrent : côté agent, plus aucune entrée n'est écrite (service arrêté) ; côté serveur, le log `zabbix_server.log` mentionne explicitement un timeout ou un refus de connexion vers l'hôte concerné.
  
 ### Rétablissement
  
 ```bash
 systemctl start zabbix-agent2
 ```
+ 
 ---
+ 
+## Validation par mise en charge (stress-ng)
+ 
+Pour démontrer que le dashboard identifie correctement le conteneur en souffrance, **stress-ng** est utilisé comme outil standard de génération de charge CPU/RAM, exécuté directement à l'intérieur du conteneur ciblé.
+ 
+### Installation et exécution dans le conteneur
+ 
+```bash
+# Charge CPU (2 workers) pendant 120 secondes
+docker exec -it <nom_du_conteneur> stress-ng --cpu 2 --timeout 120s
+ 
+# Charge mémoire (allocation de 512 Mo) pendant 120 secondes
+docker exec -it <nom_du_conteneur> stress-ng --vm 1 --vm-bytes 512M --timeout 120s
+```
+ 
+> **Note** : si l'image du conteneur ne dispose pas de `stress-ng`, l'installer au préalable (`apt-get install stress-ng` ou équivalent selon la distribution de base de l'image), ou utiliser une image dédiée de test montée temporairement avec les mêmes limites de ressources que le conteneur ciblé.
  
 ## Persistance des données
  
@@ -116,37 +135,33 @@ mysql -u zabbix -p zabbix
 ```
  
 ```sql
--- Événements (alertes levées)
+-- Événements (alertes levées sur dépassement de seuil CPU/RAM)
 SELECT eventid, clock, name, severity
 FROM events
 ORDER BY clock DESC
 LIMIT 5;
 ```
-
-Chaque alerte Zabbix génère une entrée dans `events` correspondant à l'envoi du webhook vers Zammad.
- 
-> **Note** : la table `history` est volumineuse (~20s de réponse). Pour une consultation rapide, filtrer par hôte et par clé d'item.
- 
-### Base de données Zammad (PostgreSQL)
- 
-```bash
-docker exec -it zammad-docker-compose-zammad-postgresql-1 \
-  psql -U zammad -d zammad_production
-```
  
 ```sql
--- Tickets créés par Zabbix
-SELECT id, title, state_id, created_at
-FROM tickets
-ORDER BY created_at DESC
+-- Dernières valeurs collectées pour un item donné (ex : CPU d'un conteneur)
+SELECT itemid, clock, value
+FROM history_uint
+ORDER BY clock DESC
 LIMIT 5;
 ```
-
+ 
+Chaque dépassement de seuil sur les items CPU/RAM des conteneurs génère une entrée dans `events`, conformément à la configuration des triggers définis sur l'hôte Docker et ses conteneurs découverts.
+ 
+> **Note** : les tables `history` / `history_uint` sont volumineuses (~20s de réponse). Pour une consultation rapide, filtrer par hôte et par clé d'item plutôt que de parcourir l'ensemble de la table.
+ 
+### Découverte des conteneurs (LLD)
+ 
 ```sql
--- Articles contenus dans les tickets (messages)
-SELECT id, ticket_id, subject, created_at
-FROM ticket_articles
-ORDER BY created_at DESC
-LIMIT 5;
+-- Vérifier les hôtes/éléments découverts dynamiquement (règle de découverte Docker)
+SELECT itemid, name, key_, status
+FROM items
+WHERE key_ LIKE 'docker%'
+ORDER BY itemid DESC
+LIMIT 10;
 ```
  
