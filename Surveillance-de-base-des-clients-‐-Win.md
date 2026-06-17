@@ -113,7 +113,7 @@ En bloquant le port 10050 via le pare-feu Windows, le serveur ne peut plus conta
 
 **Blocage du port :**
 ```
-/usr/sbin/ufw deny out to 10.229.33.58 port 10050
+sudo iptables -A OUTPUT -d 10.0.1.11 -p tcp --dport 10050 -j DROP
 ```
 
 **Erreur visible dans Zabbix :**
@@ -124,7 +124,7 @@ tail -50 /var/log/zabbix/zabbix_server.log
 
 **Rétablissement de la connexion :**
 ```powershell
-/usr/sbin/ufw delete deny out to 10.229.33.58 port 10050
+sudo iptables -D OUTPUT -d 10.0.1.11 -p tcp --dport 10050 -j DROP
 ```
 
 ---
