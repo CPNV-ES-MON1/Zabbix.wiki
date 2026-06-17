@@ -96,7 +96,7 @@ grep "DebugLevel" /etc/zabbix/zabbix_agent2.conf
 
 **Visualisation des logs en temps réel :**
 ```bash
-tail -f /var/log/zabbix/zabbix_agent2.log
+sudo tail -f /var/log/zabbix/zabbix_agent2.log
 ```
 
 ---
