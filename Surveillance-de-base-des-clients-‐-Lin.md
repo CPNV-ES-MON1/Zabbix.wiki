@@ -115,7 +115,12 @@ Le bouton ZBX passe en **rouge** dans Monitoring → Hosts avec le message :
 ```
 sudo tail -f /var/log/zabbix/zabbix_server.log | grep "MON-CLI-LIN"
 ```
-
+```bash
+ss -tlnp | grep 10050
+```
+```bash
+tcpdump port 10050
+```
 **Rétablissement de la connexion :**
 ```bash
 sudo iptables -D INPUT -p tcp --dport 10050 -j DROP
