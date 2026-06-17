@@ -1,4 +1,4 @@
-# Validation - Système d'alerte Zabbix → Zammad
+# Système d'alerte Zabbix → Zammad
  
 ## Scénarios fonctionnels
  
