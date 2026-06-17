@@ -2,7 +2,7 @@
 
 ## Description
 
-Cette page documente la mise en place de la surveillance du client Linux **MON-CLI-LIN** (Debian 13) avec **Zabbix Agent 2 version 7.0.26 LTS**.
+Cette page documente la mise en place de la surveillance du client Linux **MON-CLI-LIN**  avec **Zabbix Agent 2 version 7.0.26 LTS**.
 
 L'agent Zabbix est installé sur le client et communique avec le serveur Zabbix via le protocole TCP sur le port **10050** (mode passif). Le serveur interroge le client toutes les minutes pour récupérer les métriques (CPU, RAM, disques).
 
