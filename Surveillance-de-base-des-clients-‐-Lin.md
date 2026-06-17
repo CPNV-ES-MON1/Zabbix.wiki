@@ -140,6 +140,9 @@ systemctl status zabbix-agent2
 ```bash
 ss -tlnp | grep 10050
 ```
+```bash
+tcpdump port 10050
+```
 
 Le bouton ZBX passe en rouge dans Zabbix. Pour rétablir :
 
