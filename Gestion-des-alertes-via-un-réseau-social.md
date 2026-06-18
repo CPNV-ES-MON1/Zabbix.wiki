@@ -18,9 +18,8 @@
 > Le protocole ainsi que les ports utilisés sont validés (lien avec le dessin architecture).
 
 ```
-#tcpdump : outil analyse paquets réseau, -i any : capture toutes interfaces réseau, -n : pas résolution DNS que IP (+rapide)
-sudo tcpdump -i any -n 'port 10050 or port 10051' -v
-```
+#tcpdump : outil analyse paquets réseau, -i any : capture toutes interfaces réseau, -n : pas résolution DNS que IP (+rapide), serveur interroge  client sur port 10050 mode passif.
+sudo tcpdump -i any -n 'port 10050' -v
 
 > Les logs mentionnant les transactions entre client et serveur données sont identifiés.
 
@@ -42,8 +41,6 @@ Sur le client
 sudo tail -f /var/log/zabbix/zabbix_server.log | grep -i 'MON-CLI-LIN'
 #Bloquer le port
 sudo iptables -A INPUT -p tcp --dport 10050 -j DROP
-#Démontrer qu'il y a une erreur
-sudo tail -f /var/log/zabbix/zabbix_server.log | grep -i 'MON-CLI-LIN'
 ##Débloquer le port
 sudo iptables -D INPUT -p tcp --dport 10050 -j DROP
 ```
