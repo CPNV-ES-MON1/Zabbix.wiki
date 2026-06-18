@@ -1,4 +1,6 @@
-<img width="2031" height="1887" alt="diagram-export-01-06-2026-13_10_55" src="https://github.com/user-attachments/assets/319e33ac-7725-40cf-a88c-fc129c9791ca" />
+
+<img width="2057" height="1890" alt="diagram-export-18-06-2026-09_07_19" src="https://github.com/user-attachments/assets/12899357-8ef5-4a36-aca8-29c07a711b3c" />
+
 
 # Services - Monitoring & Ticketing Infrastructure
  
