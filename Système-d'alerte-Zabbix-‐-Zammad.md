@@ -1,4 +1,14 @@
 # Monitoring Docker via Zabbix Agent2
+
+## Installation de Zammad
+
+Suivez ces instructions avec Docker Compose : https://docs.zammad.org/en/latest/install/docker-compose.html 
+
+## Intégration de Zammad à Zabbix
+
+Il est necessaire de créer un nouveau role qui ne peux que créer/modifier/fermer les tickets sur Zammad.
+Créez ensuite un Zammad Bot et ajoutez lui ce role.
+Suivez ensuite ces instructions avec le client Zammad : https://www.zabbix.com/integrations/zammad
  
 ## Scénarios fonctionnels
  
