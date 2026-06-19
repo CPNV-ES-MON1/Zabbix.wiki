@@ -112,8 +112,11 @@ Pour démontrer que le dashboard identifie correctement le conteneur en souffran
 ### Installation et exécution dans le conteneur
  
 ```bash
-# Charge CPU (2 workers) pendant 120 secondes
-sudo stress-ng --cpu 2 --timeout 120s 
+# Lance un test de charge CPU dans le conteneur nginx-test
+# - apk add --no-cache stress-ng : installe stress-ng sans garder le cache (image Alpine, paquet absent par défaut)
+# - --cpu 2 : démarre 2 workers qui sollicitent le CPU à 100% chacun
+# - --timeout 120s : arrête automatiquement le test après 120 secondes
+sudo docker exec -it nginx-test sh -c "apk add --no-cache stress-ng && stress-ng --cpu 2 --timeout 120s"
 ```
 ---
  
@@ -134,11 +137,11 @@ LIMIT 5;
 ```
  
 ```sql
--- Dernières valeurs collectées pour un item donné (ex : CPU d'un conteneur)
-SELECT itemid, clock, value
-FROM history_uint
-ORDER BY clock DESC
-LIMIT 5;
+SELECT itemid, name, key_
+FROM items
+WHERE key_ LIKE 'docker.cpu%'
+ORDER BY itemid DESC
+LIMIT 20;
 ```
  
 Chaque dépassement de seuil sur les items CPU/RAM des conteneurs génère une entrée dans `events`, conformément à la configuration des triggers définis sur l'hôte Docker et ses conteneurs découverts.
