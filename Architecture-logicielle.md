@@ -1,5 +1,6 @@
 
-<img width="2057" height="1984" alt="diagram-export-19-06-2026-10_54_27" src="https://github.com/user-attachments/assets/b32b9e24-e87d-4583-b21a-3df9cbab2766" />
+<img width="2142" height="1993" alt="diagram-export-19-06-2026-15_08_15" src="https://github.com/user-attachments/assets/bca74e8d-f589-40ce-8563-b99bab30a6b9" />
+
 
 
 
