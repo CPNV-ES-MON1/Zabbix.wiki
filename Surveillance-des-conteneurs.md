@@ -61,22 +61,30 @@ sudo tcpdump -i any -n port 10050 and host 10.0.1.13
 ## Validation par blocage du service de collecte
  
 ### Blocage réseau (pare-feu)
- 
+
+Depuis le serveur Zabbix
 ```bash
-# Bloquer toutes les connexions passantes sur le port 10050 et 10051 (depuis le docker)
-sudo iptables -I DOCKER-USER -p tcp --dport 10050 -j DROP
-sudo iptables -I DOCKER-USER -p tcp --dport 10051 -j DROP
+# Bloquer le trafic SORTANT vers 10.0.1.13 sur les ports 10050 et 10051
+sudo iptables -I OUTPUT -p tcp -d 10.0.1.13 --dport 10050 -j DROP
+sudo iptables -I OUTPUT -p tcp -d 10.0.1.13 --dport 10051 -j DROP
+
+# Bloquer le trafic ENTRANT depuis 10.0.1.13 sur les ports 10050 et 10051
+sudo iptables -I INPUT -p tcp -s 10.0.1.13 --dport 10050 -j DROP
+sudo iptables -I INPUT -p tcp -s 10.0.1.13 --dport 10051 -j DROP
 ```
  
 ```bash
 # Vérifier la règle ajoutée
-sudo iptables -L DOCKER-USER -n -v --line-numbers
+sudo iptables -L INPUT -n -v --line-numbers
+sudo iptables -L OUTPUT -n -v --line-numbers
 ```
  
 ```bash
 # Supprimer la règle pour rétablir la connexion
-sudo iptables -D DOCKER-USER 1
-sudo iptables -D DOCKER-USER 1
+sudo iptables -D OUTPUT -p tcp -d 10.0.1.13 --dport 10050 -j DROP
+sudo iptables -D OUTPUT -p tcp -d 10.0.1.13 --dport 10051 -j DROP
+sudo iptables -D INPUT -p tcp -s 10.0.1.13 --dport 10050 -j DROP
+sudo iptables -D INPUT -p tcp -s 10.0.1.13 --dport 10051 -j DROP
 ```
  
 Dans Zabbix Web : **Monitoring → Hosts**, l'hôte passe en rouge, le statut **ZBX** est grisé, une alerte "Zabbix agent is not available" est levée. Les items liés aux conteneurs (LLD Docker) passent également en "Not supported" puisque l'agent ne répond plus.
